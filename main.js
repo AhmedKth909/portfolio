@@ -152,6 +152,8 @@ renderWork();
 const interactiveHero = document.querySelector('.hero-interactive');
 const heroVisual = document.getElementById('heroVisual');
 if (interactiveHero && heroVisual) {
+  let heroFrame = 0;
+  let pendingX = null;
   const setHeroPosition = (clientX) => {
     const bounds = heroVisual.getBoundingClientRect();
     const localX = Math.max(0, Math.min(bounds.width, clientX - bounds.left));
@@ -236,4 +238,20 @@ document.querySelectorAll('.curtain-panel').forEach(panel => {
    other?.classList.remove('is-active');
    target?.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'start'});
  });
+});
+
+
+// Services navigation exposes the two service families without interrupting the page.
+const servicesNav = document.getElementById('servicesNav');
+const servicesWrap = document.querySelector('.nav-service-wrap');
+servicesNav?.addEventListener('click', event => {
+ event.preventDefault();
+ const open = servicesWrap.classList.toggle('menu-open');
+ servicesNav.setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('click', event => {
+ if (servicesWrap && !servicesWrap.contains(event.target)) {
+   servicesWrap.classList.remove('menu-open');
+   servicesNav?.setAttribute('aria-expanded','false');
+ }
 });
