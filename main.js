@@ -330,4 +330,21 @@ reviewForm?.addEventListener('submit',async event=>{
  reviewForm.reset();selectedReviewRating=0;document.querySelectorAll('#starPicker button').forEach(star=>star.classList.remove('active'));
  setReviewStatus('تم استلام تقييمك وإرساله للمراجعة قبل النشر. شكراً لمشاركتك.');
 });
+
+// Visual QA only: sample reviews are never sent to Supabase or stored.
+if (new URLSearchParams(window.location.search).get('review-demo') === '1' && reviewList) {
+ const demoNotice=document.createElement('p');
+ demoNotice.className='review-demo-notice';
+ demoNotice.textContent='معاينة تجريبية — هذه التعليقات افتراضية وليست آراء عملاء حقيقية.';
+ reviewList.before(demoNotice);
+ const samples=[
+  {full_name:'عميل تجريبي 01',rating:5,comment:'التعامل كان منظماً، وفهمت من البداية كيف ستتحول الفكرة إلى تصميم واضح ومتناسق.'},
+  {full_name:'عميل تجريبي 02',rating:5,comment:'النتيجة النهائية مرتبة، والتعديلات تمت بسرعة مع اهتمام واضح بالتفاصيل.'},
+  {full_name:'عميل تجريبي 03',rating:4,comment:'تجربة جيدة من ناحية التواصل وجودة التنفيذ، مع اقتراحات ساعدت على تحسين الفكرة.'}
+ ];
+ reviewList.replaceChildren(...samples.map(renderReview));
+ document.getElementById('reviewsCount').textContent='3 (تجريبي)';
+ document.getElementById('reviewsAverage').textContent='4.7';
+}
+
 loadClientReviews();
