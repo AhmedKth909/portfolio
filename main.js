@@ -312,13 +312,22 @@ document.querySelectorAll('#starPicker button').forEach(button=>button.addEventL
 document.getElementById('reviewSignOut')?.addEventListener('click',()=>reviewClient?.auth.signOut());
 reviewForm?.addEventListener('submit',async event=>{
  event.preventDefault();
- if(!reviewClient||!reviewUser)return;
+ if(!reviewClient){setReviewStatus('إرسال التقييم غير متاح حالياً؛ يلزم إعداد اتصال قاعدة البيانات أولاً.');return;}
+ const fullName=document.getElementById('reviewName').value.trim();
  const comment=document.getElementById('reviewComment').value.trim();
- if(!selectedReviewRating||!comment){setReviewStatus('اختر عدد النجوم واكتب تعليقك.');return;}
- const profile=reviewUser.user_metadata||{};
- const {error}=await reviewClient.from('client_reviews').upsert({user_id:reviewUser.id,full_name:profile.full_name||profile.name||reviewUser.email,avatar_url:profile.avatar_url||profile.picture,rating:selectedReviewRating,comment,is_public:false},{onConflict:'user_id'});
- if(error){setReviewStatus('تعذّر إرسال التقييم. حاول مجدداً.');return;}
+ const avatarFile=document.getElementById('reviewAvatar').files[0];
+ if(!fullName||!selectedReviewRating||comment.length<3){setReviewStatus('أدخل اسمك واختر النجوم واكتب تعليقاً من 3 أحرف على الأقل.');return;}
+ let avatarUrl=null;
+ if(avatarFile){
+  if(avatarFile.size>3145728){setReviewStatus('حجم الصورة يجب ألا يتجاوز 3MB.');return;}
+  const filePath=crypto.randomUUID()+'.'+(avatarFile.name.split('.').pop()||'jpg').toLowerCase();
+  const {error:uploadError}=await reviewClient.storage.from('client-review-avatars').upload(filePath,avatarFile,{upsert:false,contentType:avatarFile.type});
+  if(uploadError){setReviewStatus('تعذّر رفع الصورة. يمكنك المحاولة دون صورة.');return;}
+  avatarUrl=reviewClient.storage.from('client-review-avatars').getPublicUrl(filePath).data.publicUrl;
+ }
+ const {error}=await reviewClient.from('client_reviews').insert({full_name:fullName,avatar_url:avatarUrl,rating:selectedReviewRating,comment,is_public:false});
+ if(error){setReviewStatus('تعذّر إرسال التقييم حالياً. حاول مجدداً.');return;}
  reviewForm.reset();selectedReviewRating=0;document.querySelectorAll('#starPicker button').forEach(star=>star.classList.remove('active'));
- setReviewStatus('تم إرسال تقييمك للمراجعة قبل نشره. شكراً لمشاركتك.');
+ setReviewStatus('تم استلام تقييمك وإرساله للمراجعة قبل النشر. شكراً لمشاركتك.');
 });
 loadClientReviews();
