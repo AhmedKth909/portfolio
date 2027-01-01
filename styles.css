@@ -119,3 +119,7 @@ a{color:inherit;text-decoration:none}.site-header{width:var(--page);height:88px;
 @media(min-width:1000px){.work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.work-thumb{height:340px}}
 @media(max-width:760px){.engineering-grid{grid-template-columns:1fr}.engineering-card{grid-template-columns: minmax(110px,.75fr) minmax(0,1.25fr)}.project-art{min-height:220px}.work-grid{grid-template-columns:1fr}.work-thumb{height:360px}.work-curtain{min-height:0}.curtain-panel{min-height:270px}}
 @media(max-width:480px){.engineering-card{grid-template-columns:1fr}.project-art{min-height:190px}.engineering-card-body{padding:19px}.work-thumb{height:330px}}
+
+/* Keep both galleries behind the curtain until a visitor chooses a discipline. */
+.discipline-section{display:none}
+.discipline-section.is-active{display:block}
