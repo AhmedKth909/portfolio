@@ -261,13 +261,12 @@ document.addEventListener('click', event => {
 
 // Manually curated client reviews. Add each approved review here.
 const manualReviews = [
-  // Example:
-  // {
-  //   full_name: "Client full name",
-  //   avatar: "assets/reviews/client-name.jpg",
-  //   rating: 5,
-  //   comment: "The client's exact feedback."
-  // }
+  {
+    full_name: "المهندس مالك شموط",
+    avatar: "assets/reviews/maleksh.jpg",
+    rating: 5,
+    comment: "تفانٍ في العمل، سرعة والتزام بالمواعيد والتسليم، وأفكار إبداعية مع الالتزام بالهوية البصرية."
+  }
 ];
 
 const reviewList = document.getElementById('reviewsList');
