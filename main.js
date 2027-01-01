@@ -259,97 +259,59 @@ document.addEventListener('click', event => {
 });
 
 
-// Supabase-backed Google reviews. Add the project URL and anon key to enable authentication.
-const REVIEW_SUPABASE_URL = '';
-const REVIEW_SUPABASE_ANON_KEY = '';
-const reviewClient = window.supabase && REVIEW_SUPABASE_URL && REVIEW_SUPABASE_ANON_KEY
-  ? window.supabase.createClient(REVIEW_SUPABASE_URL, REVIEW_SUPABASE_ANON_KEY)
-  : null;
-const reviewForm = document.getElementById('reviewForm');
-const reviewStatus = document.getElementById('reviewsStatus');
+// Manually curated client reviews. Add each approved review here.
+const manualReviews = [
+  // Example:
+  // {
+  //   full_name: "Client full name",
+  //   avatar: "assets/reviews/client-name.jpg",
+  //   rating: 5,
+  //   comment: "The client's exact feedback."
+  // }
+];
+
 const reviewList = document.getElementById('reviewsList');
-const reviewSignIn = document.getElementById('reviewSignIn');
-const reviewDialog=document.getElementById('reviewDialog');
-document.getElementById('openReviewDialog')?.addEventListener('click',()=>reviewDialog?.showModal());
-document.getElementById('closeReviewDialog')?.addEventListener('click',()=>reviewDialog?.close());
-reviewDialog?.addEventListener('click',event=>{if(event.target===reviewDialog)reviewDialog.close();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&reviewDialog?.open)reviewDialog.close();});
-let selectedReviewRating = 0;
-let reviewUser = null;
-const setReviewStatus = message => { if (reviewStatus) reviewStatus.textContent = message; };
-const renderReview = review => {
- const card = document.createElement('article'); card.className='review-card';
- const head=document.createElement('div'); head.className='review-card-head';
- const avatar=document.createElement('img'); avatar.src=review.avatar_url || 'assets/images/ahmed_engineer_portrait.png'; avatar.alt='';
- const meta=document.createElement('div'); const name=document.createElement('div'); name.className='review-card-name'; name.textContent=review.full_name || 'عميل';
- const stars=document.createElement('div'); stars.className='review-card-stars'; stars.textContent='★'.repeat(review.rating)+'☆'.repeat(5-review.rating);
- meta.append(name,stars);head.append(avatar,meta);
- const comment=document.createElement('p');comment.className='review-card-comment';comment.textContent=review.comment;
- card.append(head,comment);return card;
-};
-async function loadClientReviews(){
- if(!reviewClient){setReviewStatus('نظام التقييمات يحتاج ربط مشروع Supabase لتفعيل تسجيل Google وحفظ الآراء.');return;}
- const {data,error}=await reviewClient.from('client_reviews').select('full_name,avatar_url,rating,comment,created_at').eq('is_public',true).order('created_at',{ascending:false});
- if(error){setReviewStatus('تعذّر تحميل التقييمات حالياً.');return;}
- reviewList.replaceChildren(...(data||[]).map(renderReview));
- const count=(data||[]).length;
- document.getElementById('reviewsCount').textContent=count+' تقييم';
- document.getElementById('reviewsAverage').textContent=count?((data.reduce((sum,r)=>sum+r.rating,0)/count).toFixed(1)):'—';
-}
-reviewSignIn?.addEventListener('click',async()=>{
- if(!reviewClient){setReviewStatus('تسجيل Google غير مفعّل بعد. أرسل Supabase Project URL و anon public key لربط النظام.');return;}
- const {error}=await reviewClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname}});
- if(error)setReviewStatus('تعذّر بدء تسجيل الدخول عبر Google.');
-});
-reviewClient?.auth.onAuthStateChange((_event,session)=>{
- reviewUser=session?.user||null;
- if(reviewUser){
-  reviewForm.hidden=false;reviewSignIn.hidden=true;
-  const profile=reviewUser.user_metadata||{};
-  document.getElementById('reviewUserAvatar').src=profile.avatar_url||profile.picture||'';
-  document.getElementById('reviewUserName').textContent=profile.full_name||profile.name||reviewUser.email||'';
- }else{reviewForm.hidden=true;reviewSignIn.hidden=false;}
-});
-document.querySelectorAll('#starPicker button').forEach(button=>button.addEventListener('click',()=>{
- selectedReviewRating=Number(button.dataset.rating);
- document.querySelectorAll('#starPicker button').forEach(star=>star.classList.toggle('active',Number(star.dataset.rating)<=selectedReviewRating));
-}));
-document.getElementById('reviewSignOut')?.addEventListener('click',()=>reviewClient?.auth.signOut());
-reviewForm?.addEventListener('submit',async event=>{
- event.preventDefault();
- if(!reviewClient){setReviewStatus('إرسال التقييم غير متاح حالياً؛ يلزم إعداد اتصال قاعدة البيانات أولاً.');return;}
- const fullName=document.getElementById('reviewName').value.trim();
- const comment=document.getElementById('reviewComment').value.trim();
- const avatarFile=document.getElementById('reviewAvatar').files[0];
- if(!fullName||!selectedReviewRating||comment.length<3){setReviewStatus('أدخل اسمك واختر النجوم واكتب تعليقاً من 3 أحرف على الأقل.');return;}
- let avatarUrl=null;
- if(avatarFile){
-  if(avatarFile.size>3145728){setReviewStatus('حجم الصورة يجب ألا يتجاوز 3MB.');return;}
-  const filePath=crypto.randomUUID()+'.'+(avatarFile.name.split('.').pop()||'jpg').toLowerCase();
-  const {error:uploadError}=await reviewClient.storage.from('client-review-avatars').upload(filePath,avatarFile,{upsert:false,contentType:avatarFile.type});
-  if(uploadError){setReviewStatus('تعذّر رفع الصورة. يمكنك المحاولة دون صورة.');return;}
-  avatarUrl=reviewClient.storage.from('client-review-avatars').getPublicUrl(filePath).data.publicUrl;
- }
- const {error}=await reviewClient.from('client_reviews').insert({full_name:fullName,avatar_url:avatarUrl,rating:selectedReviewRating,comment,is_public:false});
- if(error){setReviewStatus('تعذّر إرسال التقييم حالياً. حاول مجدداً.');return;}
- reviewForm.reset();selectedReviewRating=0;document.querySelectorAll('#starPicker button').forEach(star=>star.classList.remove('active'));
- setReviewStatus('تم استلام تقييمك وإرساله للمراجعة قبل النشر. شكراً لمشاركتك.');reviewDialog?.close();
-});
+function renderReview(review) {
+  const card = document.createElement('article');
+  card.className = 'review-card';
 
-// Visual QA only: sample reviews are never sent to Supabase or stored.
-if (reviewList && (new URLSearchParams(window.location.search).get('review-demo') === '1' || location.hostname.includes('github.io'))) {
- const demoNotice=document.createElement('p');
- demoNotice.className='review-demo-notice';
- demoNotice.textContent='معاينة تجريبية — هذه التعليقات افتراضية وليست آراء عملاء حقيقية.';
- reviewList.before(demoNotice);
- const samples=[
-  {full_name:'عميل تجريبي 01',rating:5,comment:'التعامل كان منظماً، وفهمت من البداية كيف ستتحول الفكرة إلى تصميم واضح ومتناسق.'},
-  {full_name:'عميل تجريبي 02',rating:5,comment:'النتيجة النهائية مرتبة، والتعديلات تمت بسرعة مع اهتمام واضح بالتفاصيل.'},
-  {full_name:'عميل تجريبي 03',rating:4,comment:'تجربة جيدة من ناحية التواصل وجودة التنفيذ، مع اقتراحات ساعدت على تحسين الفكرة.'}
- ];
- reviewList.replaceChildren(...samples.map(renderReview));
- document.getElementById('reviewsCount').textContent='3 (تجريبي)';
- document.getElementById('reviewsAverage').textContent='4.7';
+  const head = document.createElement('div');
+  head.className = 'review-card-head';
+
+  const avatar = document.createElement('img');
+  avatar.src = review.avatar || 'assets/images/review-avatar-placeholder.svg';
+  avatar.alt = '';
+  avatar.loading = 'lazy';
+  avatar.decoding = 'async';
+
+  const meta = document.createElement('div');
+  const name = document.createElement('div');
+  name.className = 'review-card-name';
+  name.textContent = review.full_name;
+
+  const stars = document.createElement('div');
+  stars.className = 'review-card-stars';
+  stars.setAttribute('aria-label', review.rating + ' من 5');
+  stars.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+
+  meta.append(name, stars);
+  head.append(avatar, meta);
+
+  const comment = document.createElement('p');
+  comment.className = 'review-card-comment';
+  comment.textContent = review.comment;
+
+  card.append(head, comment);
+  return card;
 }
 
-loadClientReviews();
+if (reviewList) {
+  reviewList.replaceChildren(...manualReviews.map(renderReview));
+  const count = manualReviews.length;
+  const average = count
+    ? manualReviews.reduce((sum, review) => sum + review.rating, 0) / count
+    : 0;
+  document.getElementById('reviewsCount').textContent = count + ' تقييم';
+  document.getElementById('reviewsAverage').textContent = count ? average.toFixed(1) : '—';
+}
+
