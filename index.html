@@ -52,11 +52,12 @@
 
     <section class="about section-wrap section-block" id="about">
       <div class="section-label"><span>01</span><span data-ar="من أنا" data-en="About me">من أنا</span></div>
-      <div class="about-content"><div class="about-intro"><span class="about-name" data-ar="أحمد كلثوم" data-en="Ahmed Kalthom">أحمد كلثوم</span><span class="about-role" data-ar="مصمم وطالب هندسة الحواسيب" data-en="Designer & Computer Engineering Student">مصمم وطالب هندسة الحواسيب</span></div>
+      <div class="about-content">
         <h2 data-ar="التصميم ليس شكلاً فقط،<br>والتقنية ليست كوداً فقط." data-en="Design is more than visuals.<br>Technology is more than code.">التصميم ليس شكلاً فقط،<br>والتقنية ليست كوداً فقط.</h2>
         <div class="about-side">
+          <img class="about-engineer-photo" src="assets/images/ahmed_engineer_portrait.png" alt="أحمد كلثوم بإطلالة رسمية" loading="lazy">
           <div class="about-intro"><span class="about-name" data-ar="أحمد كلثوم" data-en="Ahmed Kalthom">أحمد كلثوم</span><span class="about-role" data-ar="مصمم وطالب هندسة الحواسيب" data-en="Designer & Computer Engineering Student">مصمم وطالب هندسة الحواسيب</span></div>
-          <p data-ar="أحمد كلثوم، مصمم وطالب هندسة الحواسيب. أعمل على التصميم والمحتوى البصري والمشاريع التقنية، وأجمع بين التفكير الإبداعي والهندسي لتحويل الأفكار إلى حلول قابلة للتنفيذ." data-en="Ahmed Kalthom, a designer and Computer Engineering student working across visual design, content, and technical projects. I combine creative and engineering thinking to turn ideas into practical solutions.">أدرس هندسة الحواسيب، وأعمل على مشاريع في التصميم والمحتوى البصري والتقنيات الرقمية. أهتم بفهم المشكلة أولاً، ثم اختيار الطريقة المناسبة لبناء الحل.</p>
+          <p data-ar="أحمد كلثوم، مصمم وطالب هندسة الحواسيب. أعمل على التصميم والمحتوى البصري والمشاريع التقنية، وأجمع بين التفكير الإبداعي والهندسي لتحويل الأفكار إلى حلول قابلة للتنفيذ." data-en="Ahmed Kalthom, a designer and Computer Engineering student working across visual design, content, and technical projects. I combine creative and engineering thinking to turn ideas into practical solutions.">أحمد كلثوم، مصمم وطالب هندسة الحواسيب. أعمل على التصميم والمحتوى البصري والمشاريع التقنية، وأجمع بين التفكير الإبداعي والهندسي لتحويل الأفكار إلى حلول قابلة للتنفيذ.</p>
           <a class="text-link" href="#services" data-ar="ما الذي يمكنني تقديمه؟ ↗" data-en="What can I help with? ↗">ما الذي يمكنني تقديمه؟ ↗</a>
         </div>
       </div>
@@ -128,6 +129,20 @@
       </div>
     </section>
 
+
+    <section class="reviews section-wrap section-block" id="reviews">
+      <div class="section-label"><span>06</span><span data-ar="آراء العملاء" data-en="Client feedback">آراء العملاء</span></div>
+      <div class="reviews-heading"><h2 data-ar="تجارب حقيقية،<br><em>من أصحابها.</em>" data-en="Real experiences,<br><em>in their own words.</em>">تجارب حقيقية،<br><em>من أصحابها.</em></h2><p data-ar="تقييمك يساعدني على تطوير طريقة العمل ويمنح العملاء صورة أوضح عن التجربة." data-en="Your feedback helps improve the process and gives future clients a clearer picture.">تقييمك يساعدني على تطوير طريقة العمل ويمنح العملاء صورة أوضح عن التجربة.</p></div>
+      <div class="reviews-toolbar"><div><span class="reviews-average" id="reviewsAverage">—</span><span data-ar="متوسط التقييم" data-en="Average rating">متوسط التقييم</span><span class="reviews-count" id="reviewsCount">0 تقييم</span></div><button class="button button-dark" id="reviewSignIn" type="button" data-ar="قيّم تجربتك عبر Google ↗" data-en="Review with Google ↗">قيّم تجربتك عبر Google ↗</button></div>
+      <p class="reviews-status" id="reviewsStatus" role="status" data-ar="سيظهر تقييمك هنا بعد تسجيل الدخول بحساب Google." data-en="Your review will appear here after signing in with Google.">سيظهر تقييمك هنا بعد تسجيل الدخول بحساب Google.</p>
+      <form class="review-form" id="reviewForm" hidden>
+        <div class="review-user"><img id="reviewUserAvatar" alt=""><span id="reviewUserName"></span><button type="button" id="reviewSignOut" data-ar="تسجيل الخروج" data-en="Sign out">تسجيل الخروج</button></div>
+        <label data-ar="تقييمك" data-en="Your rating">تقييمك</label><div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rating"><button type="button" data-rating="1" aria-label="1 star">★</button><button type="button" data-rating="2" aria-label="2 stars">★</button><button type="button" data-rating="3" aria-label="3 stars">★</button><button type="button" data-rating="4" aria-label="4 stars">★</button><button type="button" data-rating="5" aria-label="5 stars">★</button></div>
+        <label for="reviewComment" data-ar="اكتب تعليقك" data-en="Write your review">اكتب تعليقك</label><textarea id="reviewComment" maxlength="700" rows="4" required placeholder="شاركنا تجربتك..."></textarea><button class="button button-dark" type="submit" data-ar="إرسال التقييم" data-en="Submit review">إرسال التقييم</button>
+      </form>
+      <div class="reviews-list" id="reviewsList" aria-live="polite"></div>
+      <p class="reviews-thanks" data-ar="شكراً لكل عميل منحني ثقته وشارك تجربته." data-en="Thank you to every client who trusted me and shared their experience.">شكراً لكل عميل منحني ثقته وشارك تجربته.</p>
+    </section>
     <section class="contact section-wrap section-block" id="contact">
       <div class="section-label"><span>05</span><span data-ar="لنبدأ" data-en="Get in touch">لنبدأ</span></div>
       <div class="contact-panel">
