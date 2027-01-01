@@ -255,3 +255,68 @@ document.addEventListener('click', event => {
    servicesNav?.setAttribute('aria-expanded','false');
  }
 });
+
+
+// Supabase-backed Google reviews. Add the project URL and anon key to enable authentication.
+const REVIEW_SUPABASE_URL = '';
+const REVIEW_SUPABASE_ANON_KEY = '';
+const reviewClient = window.supabase && REVIEW_SUPABASE_URL && REVIEW_SUPABASE_ANON_KEY
+  ? window.supabase.createClient(REVIEW_SUPABASE_URL, REVIEW_SUPABASE_ANON_KEY)
+  : null;
+const reviewForm = document.getElementById('reviewForm');
+const reviewStatus = document.getElementById('reviewsStatus');
+const reviewList = document.getElementById('reviewsList');
+const reviewSignIn = document.getElementById('reviewSignIn');
+let selectedReviewRating = 0;
+let reviewUser = null;
+const setReviewStatus = message => { if (reviewStatus) reviewStatus.textContent = message; };
+const renderReview = review => {
+ const card = document.createElement('article'); card.className='review-card';
+ const head=document.createElement('div'); head.className='review-card-head';
+ const avatar=document.createElement('img'); avatar.src=review.avatar_url || 'assets/images/ahmed_engineer_portrait.png'; avatar.alt='';
+ const meta=document.createElement('div'); const name=document.createElement('div'); name.className='review-card-name'; name.textContent=review.full_name || 'عميل';
+ const stars=document.createElement('div'); stars.className='review-card-stars'; stars.textContent='★'.repeat(review.rating)+'☆'.repeat(5-review.rating);
+ meta.append(name,stars);head.append(avatar,meta);
+ const comment=document.createElement('p');comment.className='review-card-comment';comment.textContent=review.comment;
+ card.append(head,comment);return card;
+};
+async function loadClientReviews(){
+ if(!reviewClient){setReviewStatus('نظام التقييمات يحتاج ربط مشروع Supabase لتفعيل تسجيل Google وحفظ الآراء.');return;}
+ const {data,error}=await reviewClient.from('client_reviews').select('full_name,avatar_url,rating,comment,created_at').eq('is_public',true).order('created_at',{ascending:false});
+ if(error){setReviewStatus('تعذّر تحميل التقييمات حالياً.');return;}
+ reviewList.replaceChildren(...(data||[]).map(renderReview));
+ const count=(data||[]).length;
+ document.getElementById('reviewsCount').textContent=count+' تقييم';
+ document.getElementById('reviewsAverage').textContent=count?((data.reduce((sum,r)=>sum+r.rating,0)/count).toFixed(1)):'—';
+}
+reviewSignIn?.addEventListener('click',async()=>{
+ if(!reviewClient){setReviewStatus('تسجيل Google غير مفعّل بعد. أرسل Supabase Project URL و anon public key لربط النظام.');return;}
+ const {error}=await reviewClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname}});
+ if(error)setReviewStatus('تعذّر بدء تسجيل الدخول عبر Google.');
+});
+reviewClient?.auth.onAuthStateChange((_event,session)=>{
+ reviewUser=session?.user||null;
+ if(reviewUser){
+  reviewForm.hidden=false;reviewSignIn.hidden=true;
+  const profile=reviewUser.user_metadata||{};
+  document.getElementById('reviewUserAvatar').src=profile.avatar_url||profile.picture||'';
+  document.getElementById('reviewUserName').textContent=profile.full_name||profile.name||reviewUser.email||'';
+ }else{reviewForm.hidden=true;reviewSignIn.hidden=false;}
+});
+document.querySelectorAll('#starPicker button').forEach(button=>button.addEventListener('click',()=>{
+ selectedReviewRating=Number(button.dataset.rating);
+ document.querySelectorAll('#starPicker button').forEach(star=>star.classList.toggle('active',Number(star.dataset.rating)<=selectedReviewRating));
+}));
+document.getElementById('reviewSignOut')?.addEventListener('click',()=>reviewClient?.auth.signOut());
+reviewForm?.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!reviewClient||!reviewUser)return;
+ const comment=document.getElementById('reviewComment').value.trim();
+ if(!selectedReviewRating||!comment){setReviewStatus('اختر عدد النجوم واكتب تعليقك.');return;}
+ const profile=reviewUser.user_metadata||{};
+ const {error}=await reviewClient.from('client_reviews').upsert({user_id:reviewUser.id,full_name:profile.full_name||profile.name||reviewUser.email,avatar_url:profile.avatar_url||profile.picture,rating:selectedReviewRating,comment,is_public:false},{onConflict:'user_id'});
+ if(error){setReviewStatus('تعذّر إرسال التقييم. حاول مجدداً.');return;}
+ reviewForm.reset();selectedReviewRating=0;document.querySelectorAll('#starPicker button').forEach(star=>star.classList.remove('active'));
+ setReviewStatus('تم إرسال تقييمك للمراجعة قبل نشره. شكراً لمشاركتك.');
+});
+loadClientReviews();
