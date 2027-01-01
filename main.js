@@ -1,148 +1,3 @@
-// ============================================
-// THREE.JS SCENE INITIALIZATION
-// ============================================
-
-// Scene Setup
-const container = document.getElementById('canvas-container');
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setClearColor(0x0a0f1f, 1);
-container.appendChild(renderer.domElement);
-
-camera.position.z = 5;
-
-// Particle System
-const particleCount = 1500;
-const particlesGeometry = new THREE.BufferGeometry();
-const positions = new Float32Array(particleCount * 3);
-const colors = new Float32Array(particleCount * 3);
-
-for (let i = 0; i < particleCount; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * 20;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
-    
-    colors[i * 3] = 0;
-    colors[i * 3 + 1] = 0.98;
-    colors[i * 3 + 2] = 1;
-}
-
-particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-const particlesMaterial = new THREE.PointsMaterial({
-    size: 0.02,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.8,
-    blending: THREE.AdditiveBlending
-});
-
-const particles = new THREE.Points(particlesGeometry, particlesMaterial);
-scene.add(particles);
-
-// Lighting
-const ambientLight = new THREE.AmbientLight(0x0a0f1f, 0.5);
-scene.add(ambientLight);
-
-const pointLight1 = new THREE.PointLight(0x00f9ff, 1, 100);
-pointLight1.position.set(5, 5, 5);
-scene.add(pointLight1);
-
-const pointLight2 = new THREE.PointLight(0x00f9ff, 0.5, 100);
-pointLight2.position.set(-5, -5, 5);
-scene.add(pointLight2);
-
-// Mouse Parallax
-let mouseX = 0;
-let mouseY = 0;
-let targetX = 0;
-let targetY = 0;
-
-document.addEventListener('mousemove', (e) => {
-    mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-    mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-});
-
-// Animation Loop
-function animate() {
-    requestAnimationFrame(animate);
-    
-    // Smooth parallax
-    targetX += (mouseX - targetX) * 0.05;
-    targetY += (mouseY - targetY) * 0.05;
-    
-    camera.position.x = targetX * 0.5;
-    camera.position.y = targetY * 0.5;
-    
-    // Rotate particles
-    particles.rotation.x += 0.0005;
-    particles.rotation.y += 0.0005;
-    
-    renderer.render(scene, camera);
-}
-
-// Handle Window Resize
-window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-// ============================================
-// UI INTERACTIONS
-// ============================================
-
-// Loading Animation
-let progress = 0;
-const loadingProgress = document.getElementById('loadingProgress');
-const loadingScreen = document.getElementById('loadingScreen');
-
-function simulateLoading() {
-    if (progress < 100) {
-        progress += Math.random() * 15;
-        if (progress > 100) progress = 100;
-        loadingProgress.style.width = progress + '%';
-        
-        if (progress < 100) {
-            setTimeout(simulateLoading, 150);
-        } else {
-            setTimeout(() => {
-                loadingScreen.style.opacity = '0';
-                setTimeout(() => {
-                    loadingScreen.style.display = 'none';
-                    // Animate in main content
-                    gsap.to('.main-title', {
-                        opacity: 1,
-                        y: 0,
-                        duration: 1,
-                        ease: 'power3.out'
-                    });
-                    gsap.to('.subtitle', {
-                        opacity: 1,
-                        y: 0,
-                        duration: 1,
-                        delay: 0.3,
-                        ease: 'power3.out'
-                    });
-                }, 500);
-            }, 300);
-        }
-    }
-}
-
-// Navigation Panels
-const navPanels = document.querySelectorAll('.nav-panel');
-const page2Content = document.getElementById('page2Content');
-const backButton = document.getElementById('backButton');
-const indicatorDots = document.querySelectorAll('.indicator-dot');
-let currentCategory = 'design';
-
-// Gallery Data
 const galleryData = {
     design: {
         title: 'أعمال التصميم',
@@ -230,239 +85,65 @@ const galleryData = {
     }
 };
 
-// Generate Gallery
-function generateGallery(category) {
-    const data = galleryData[category];
-    const categoryTabs = document.getElementById('categoryTabs');
-    const galleryGrid = document.getElementById('galleryGrid');
-    const galleryTitle = document.getElementById('galleryTitle');
-    const gallerySubtitle = document.getElementById('gallerySubtitle');
-    
-    galleryTitle.textContent = data.title;
-    gallerySubtitle.textContent = data.subtitle;
-    
-    // Generate tabs
-    categoryTabs.innerHTML = '';
-    data.categories.forEach((cat, index) => {
-        const tab = document.createElement('button');
-        tab.className = 'category-tab' + (index === 0 ? ' active' : '');
-        tab.textContent = cat;
-        tab.addEventListener('click', () => filterGallery(cat));
-        categoryTabs.appendChild(tab);
-    });
-    
-    // Generate cards
-    galleryGrid.innerHTML = '';
-    data.items.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'gallery-card';
-        card.setAttribute('data-category', item.category);
-        card.innerHTML = `
+const grid = document.getElementById('workGrid');
+const note = document.getElementById('engineeringNote');
+const filterButtons = [...document.querySelectorAll('.filter-button')];
+const languageToggle = document.getElementById('languageToggle');
+let currentLanguage = 'ar';
 
-          <div class="card-image">
-          ${
-        item.type === 'image'
-        ? `<img src="${item.thumbnail || item.src}" alt="${item.title}" loading="lazy" decoding="async" />`
-        : item.type === 'video'
-        ? `<img src="${item.thumbnail}" alt="${item.title}" loading="lazy" decoding="async" />`
-        : item.type === 'pdf'
-        ? `<img src="${item.thumbnail}" alt="${item.title}" loading="lazy" decoding="async" />`
-        : ''
-    }
-    </div>
-    <div class="card-content">
-        <div class="card-title">${item.title}</div>
-        <div class="card-category">${item.category}</div>
-        <div class="card-description">${item.description}</div>
-    </div>
-`;
-      
-        card.addEventListener('click', () => openCaseStudy(item));
-        galleryGrid.appendChild(card);
-    });
+function renderWork(filter = 'all') {
+  grid.innerHTML = '';
+  note.hidden = filter !== 'engineering';
+  if (filter === 'engineering') return;
+  const items = [...galleryData.design.items, ...galleryData.editing.items];
+  const fragment = document.createDocumentFragment();
+  items.forEach((item) => {
+    const card = document.createElement('a');
+    card.className = 'work-card';
+    card.href = item.src;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    const thumb = document.createElement('div');
+    thumb.className = 'work-thumb';
+    const img = document.createElement('img');
+    img.src = item.thumbnail || item.src;
+    img.alt = item.title;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    thumb.appendChild(img);
+    const meta = document.createElement('div');
+    meta.className = 'work-meta';
+    const type = document.createElement('span');
+    type.textContent = item.type === 'video' ? 'VIDEO / EDITING' : item.type.toUpperCase();
+    const title = document.createElement('h3');
+    title.textContent = item.title.trim();
+    const description = document.createElement('p');
+    description.textContent = item.description.trim();
+    meta.append(type, title, description);
+    card.append(thumb, meta);
+    fragment.appendChild(card);
+  });
+  grid.appendChild(fragment);
 }
 
-// Filter Gallery
-function filterGallery(category) {
-    const tabs = document.querySelectorAll('.category-tab');
-    const cards = document.querySelectorAll('.gallery-card');
-    
-    tabs.forEach(tab => {
-        tab.classList.remove('active');
-        if (tab.textContent === category) {
-            tab.classList.add('active');
-        }
-    });
-    
-    cards.forEach(card => {
-        const cardCategory = card.getAttribute('data-category');
-        if (category === 'الكل' || cardCategory === category) {
-            gsap.to(card, {
-                opacity: 1,
-                scale: 1,
-                duration: 0.4,
-                ease: 'power2.out'
-            });
-            card.style.display = 'block';
-        } else {
-            gsap.to(card, {
-                opacity: 0,
-                scale: 0.9,
-                duration: 0.4,
-                ease: 'power2.in',
-                onComplete: () => {
-                    card.style.display = 'none';
-                }
-            });
-        }
-    });
+function setLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.body.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-ar][data-en]').forEach((element) => {
+    const value = element.dataset[language];
+    if (value !== undefined) element.innerHTML = value;
+  });
+  languageToggle.textContent = language === 'ar' ? 'EN' : 'AR';
+  languageToggle.setAttribute('aria-label', language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
 }
 
-// Open Case Study
-function openCaseStudy(item) {
-    if (item.type === 'pdf') {
-        window.open(item.src, '_blank');
-    } 
-    else if (item.type === 'image') {
-        window.open(item.src, '_blank');
-    }
-    else if (item.type === 'video') {
-        window.open(item.src, '_blank');
-    }
-}
-
-// Navigate to Page 2
-function navigateToPage2(category) {
-    currentCategory = category;
-    generateGallery(category);
-
-    page2Content.style.zIndex = '10'; // يطلع فوق
-
-    gsap.to(camera.position, {
-        z: 3,
-        duration: 1.5,
-        ease: 'power3.inOut'
-    });
-
-    gsap.to('.page1-content', {
-        opacity: 0,
-        duration: 0.8
-    });
-
-    gsap.to('.nav-panels', {
-        opacity: 0,
-        y: 50,
-        duration: 0.8
-    });
-
-    setTimeout(() => {
-        page2Content.style.opacity = '1';
-        page2Content.style.pointerEvents = 'auto';
-    }, 800);
-}
-// Navigate back to Page 1
-function navigateToPage1() {
-    // إرجاع الكاميرا
-    gsap.to(camera.position, {
-        z: 5,
-        duration: 1.5,
-        ease: 'power3.inOut'
-    });
-
-    // إخفاء page2 بالكامل
-    page2Content.style.opacity = '0';
-    page2Content.style.pointerEvents = 'none';
-    page2Content.style.zIndex = '0'; // مهم
-
-    setTimeout(() => {
-        // إظهار الصفحة الأولى
-        gsap.to('.page1-content', {
-            opacity: 1,
-            duration: 0.8,
-            ease: 'power2.out'
-        });
-
-        gsap.to('.nav-panels', {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power2.out'
-        });
-    }, 300);
-
-    indicatorDots[1].classList.remove('active');
-    indicatorDots[0].classList.add('active');
-}
-
-// Event Listeners
-navPanels.forEach(panel => {
-    panel.addEventListener('click', () => {
-        const category = panel.getAttribute('data-category');
-        navigateToPage2(category);
-    });
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    filterButtons.forEach((item) => item.classList.toggle('active', item === button));
+    renderWork(button.dataset.filter);
+  });
 });
-
-backButton.addEventListener('click', navigateToPage1);
-
-indicatorDots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-        if (index === 0 && !indicatorDots[0].classList.contains('active')) {
-            navigateToPage1();
-        } else if (index === 1 && !indicatorDots[1].classList.contains('active')) {
-            navigateToPage2(currentCategory);
-        }
-    });
-});
-
-// Contact Section
-const contactButton = document.getElementById('contactButton');
-const contactSection = document.getElementById('contactSection');
-const contactClose = document.getElementById('contactClose');
-
-contactButton.addEventListener('click', () => {
-    contactSection.classList.add('active');
-});
-
-contactClose.addEventListener('click', () => {
-    contactSection.classList.remove('active');
-});
-
-// Close contact on escape key
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        contactSection.classList.remove('active');
-    }
-});
-
-// Panel Hover Effects
-navPanels.forEach(panel => {
-    panel.addEventListener('mouseenter', () => {
-        navPanels.forEach(p => {
-            if (p !== panel) {
-                gsap.to(p, {
-                    opacity: 0.5,
-                    scale: 0.95,
-                    duration: 0.4,
-                    ease: 'power2.out'
-                });
-            }
-        });
-    });
-    
-    panel.addEventListener('mouseleave', () => {
-        navPanels.forEach(p => {
-            gsap.to(p, {
-                opacity: 1,
-                scale: 1,
-                duration: 0.4,
-                ease: 'power2.out'
-            });
-        });
-    });
-});
-
-// Initialize
-window.addEventListener('load', () => {
-    animate();
-    simulateLoading();
-});
+languageToggle.addEventListener('click', () => setLanguage(currentLanguage === 'ar' ? 'en' : 'ar'));
+renderWork();
