@@ -227,6 +227,22 @@ if (repositoryLinks) {
 }
 
 
+// Hero links: reveal the matching portfolio gallery before scrolling to it.
+document.querySelectorAll('.hero-work-link').forEach(link => {
+ link.addEventListener('click', event => {
+   event.preventDefault();
+   const isDesign = link.getAttribute('href') === '#design-work';
+   const target = document.getElementById(isDesign ? 'design-work' : 'engineering-work');
+   const other = document.getElementById(isDesign ? 'engineering-work' : 'design-work');
+   target?.classList.add('is-active');
+   other?.classList.remove('is-active');
+   target?.scrollIntoView({
+     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+     block: 'start'
+   });
+ });
+});
+
 // Curtain selection: open one discipline as the active portfolio view.
 document.querySelectorAll('.curtain-panel').forEach(panel => {
  panel.addEventListener('click', event => {
