@@ -149,11 +149,11 @@ const galleryData = {
         subtitle: 'مجموعة مختارة من أفضل أعمال التصميم الجرافيكي',
         categories: ['الكل', 'العروض التقديمية', 'حملات وسائل التواصل الاجتماعي', 'الكاروسيل', 'الإعلانات + تصاميم', 'غلافات Reels'],
         items: [
-            { title: ' إعادة تصميم لبوستر إعلاني لشركة ميناس', category: 'الإعلانات + تصاميم', description: 'Redesign لشركة ميناس ', type: 'image', src: './assets/design/REDESIGN21.pdf',thumbnail: './assets/design/REDESIGN21.webp' }
-              { title: ' تصميم بوستر إعلاني لهوى الشام', category: 'الإعلانات + تصاميم', description: 'تصميم بوستر إعلاني لهوى الشام منتج  ', type: 'image', src: './assets/design/Designhawa.png',thumbnail: './assets/design/Designhawa.webp' },
-            { title: ' تصميم بوستر ولوغو نادي انكليزي في كلية الهمك', category: 'الإعلانات + تصاميم', description: 'تصميم بوستر ولوغو نادي انكليزي في كلية الهمك ', type: 'image', src: './assets/design/EC.pdf',thumbnail: './assets/design/enclub2.png' },
-            { title: ' إعادة تصميم لبوستر إعلاني لشركة يلاغو', category: 'الإعلانات + تصاميم', description: 'Redesign شركة يلاغو ', type: 'image', src: './assets/design/YFINAL.pdf',thumbnail: './assets/design/YFINAL234.webp' },
-            { title: ' إعادة تصميم لبوستر إعلاني لشركة الأزرق', category: 'الإعلانات + تصاميم', description: 'Redesign لشركة الأزرق ', type: 'image', src: './assets/design/png2.pdf',thumbnail: './assets/design/FINAL234.webp' },
+            { title: ' إعادة تصميم لبوستر إعلاني لشركة ميناس', category: 'الإعلانات + تصاميم', description: 'Redesign لشركة ميناس ', type: 'pdf', src: './assets/design/REDESIGN21.pdf',thumbnail: './assets/design/REDESIGN21.webp' },
+            { title: ' تصميم بوستر إعلاني لهوى الشام', category: 'الإعلانات + تصاميم', description: 'تصميم بوستر إعلاني لهوى الشام منتج  ', type: 'image', src: './assets/design/Designhawa.png',thumbnail: './assets/design/Designhawa.webp' },
+            { title: ' تصميم بوستر ولوغو نادي انكليزي في كلية الهمك', category: 'الإعلانات + تصاميم', description: 'تصميم بوستر ولوغو نادي انكليزي في كلية الهمك ', type: 'pdf', src: './assets/design/EC.pdf',thumbnail: './assets/design/enclub2.png' },
+            { title: ' إعادة تصميم لبوستر إعلاني لشركة يلاغو', category: 'الإعلانات + تصاميم', description: 'Redesign شركة يلاغو ', type: 'pdf', src: './assets/design/YFINAL.pdf',thumbnail: './assets/design/YFINAL234.webp' },
+            { title: ' إعادة تصميم لبوستر إعلاني لشركة الأزرق', category: 'الإعلانات + تصاميم', description: 'Redesign لشركة الأزرق ', type: 'pdf', src: './assets/design/png2.pdf',thumbnail: './assets/design/FINAL234.webp' },
              { title: 'تصميم إعلان لمنتج', category: 'الإعلانات + تصاميم', description: 'إعادة تصميم إعلان لمنتج', type: 'image', src: './assets/design/spintun.webp',thumbnail: './assets/design/spintun.webp' },
              { title: 'تصميم لوصول الفريق إلى عدد من المتابعين', category: 'الإعلانات + تصاميم', description: 'تصميم  احتفالي على الفيسبوك', type: 'image', src: './assets/design/2k.webp',thumbnail: './assets/design/2k.webp' },
              { title: 'تصميم إعلان عصير صحي', category: 'الإعلانات + تصاميم', description: 'تصميم يحمل فكرة خلو المنتج من السكريات المضافة ', type: 'image', src: './assets/design/apple.webp',thumbnail: './assets/design/apple.webp' },
@@ -163,7 +163,7 @@ const galleryData = {
             { title: '  تصميم متطوع الشهر', category: 'الإعلانات + تصاميم', description: ' تصميم متطوع الشهر لفريق الهمك للذكاء الاصطناعي و الروبوتيك ', type: 'image', src: './assets/design/m0.webp',thumbnail: './assets/design/m0.webp' },
             { title: 'تصميم إعلان ورشة تفاعلية ', category: 'الإعلانات + تصاميم', description: ' تصميم إعلان ورشة لفريق الهمك للذكاء الاصطناعي و الروبوتيك اقدمها أنا مدير الميديا والتسويق', type: 'image', src: './assets/design/adwork.webp',thumbnail: './assets/design/adwork.webp' },
             { title: 'عرض تقديمي احترافي', category: 'العروض التقديمية', description: 'تصميم عرض تقديمي حديث لشركة للمعهد العالي لإدارة الاعمال HIBA', type: 'pdf', src: './assets/design/01.pdf',thumbnail: './assets/design/cover01.jpg' },
-            { title: 'حملة سوشيال ميديا', category: 'حملات وسائل التواصل الاجتماعي', description: 'تصميم منشورات لحملة تسويقية شاملة', type: 'image', src: './assets/design/camp.webp', thumbnail: './assets/design/camp.png' },
+            { title: 'حملة سوشيال ميديا', category: 'حملات وسائل التواصل الاجتماعي', description: 'تصميم منشورات لحملة تسويقية شاملة', type: 'image', src: './assets/design/camp.webp', thumbnail: './assets/design/camp.webp' },
             { title: 'كاروسيل للعملاء ', category: 'الكاروسيل', description: 'تصميم كاروسيل لخالد بزماوي', type: 'pdf', src: './assets/design/01c.pdf', thumbnail: './assets/design/01c.png' },
           { title: 'كاروسيل للعملاء ', category: 'الكاروسيل', description: 'تصميم كاروسيل لخالد بزماوي', type: 'pdf', src: './assets/design/02c.pdf', thumbnail: './assets/design/02c.png' },
            { title: 'كاروسيل لتصاميمي ', category: 'الكاروسيل', description: 'تصميم كاروسيل لتصصاميمي ', type: 'pdf', src: './assets/design/03c.pdf', thumbnail: './assets/design/03c.png' },
@@ -173,19 +173,19 @@ const galleryData = {
            { title: 'كاروسيل Ahmedkthprjects ', category: 'الكاروسيل', description: 'تصميم كاروسيل لتصصاميمي ', type: 'pdf', src: './assets/design/07c.pdf', thumbnail: './assets/design/07c.png' },
            { title: 'كاروسيل Ahmedkthprojects ', category: 'الكاروسيل', description: 'تصميم كاروسيل لتصصاميمي ', type: 'pdf', src: './assets/design/08c.pdf', thumbnail: './assets/design/08c.png' },
           { title: 'إعلان منتج سوري', category: 'الإعلانات + تصاميم', description: 'تصميم إعلان لمنتج سوري محلي', type: 'image', src: './assets/design/al.png', thumbnail: './assets/design/al.png' },
-            { title: 'إعلان منتج سوري', category: 'الإعلانات + تصاميم', description: 'تصميم إعلان لمنتج سوري محلي', type: 'image', src: './assets/design/be.webp', thumbnail: './assets/design/be.jpg' },
+            { title: 'إعلان منتج سوري', category: 'الإعلانات + تصاميم', description: 'تصميم إعلان لمنتج سوري محلي', type: 'image', src: './assets/design/be.webp', thumbnail: './assets/design/be.webp' },
             { title: 'إعلان منتج سوري', category: 'الإعلانات + تصاميم', description: 'تصميم إعلان لمنتج سوري محلي', type: 'image', src: './assets/design/mi.jpg', thumbnail: './assets/design/mi.jpg' },
-            { title: ' تهنئة لعيد الفطر', category: 'الإعلانات + تصاميم', description: 'تصميم تهنئة عيد الفطر', type: 'image', src: './assets/design/eid-ahmed.webp', thumbnail: './assets/design/eid-ahmed.png' },
-            { title: ' ahmedkthprojects تهنئة لعيد الفطر', category: 'الإعلانات + تصاميم', description: 'تصميم تهنئة عيد الفطر', type: 'image', src: './assets/design/eid.webp', thumbnail: './assets/design/eid.png' },
-            { title: ' إعلان لقلم ازرق جاف', category: 'الإعلانات + تصاميم', description: 'تصميم تخيلي لشركة bic', type: 'image', src: './assets/design/bic.webp', thumbnail: './assets/design/bic.png' },
-            { title: ' إعلان لـ citycafe', category: 'الإعلانات + تصاميم', description: 'تصميم تخيلي لشركة citycafe', type: 'image', src: './assets/design/citycafesnow.webp', thumbnail: './assets/design/citycafesnow.png' },
+            { title: ' تهنئة لعيد الفطر', category: 'الإعلانات + تصاميم', description: 'تصميم تهنئة عيد الفطر', type: 'image', src: './assets/design/eid-ahmed.webp', thumbnail: './assets/design/eid-ahmed.webp' },
+            { title: ' ahmedkthprojects تهنئة لعيد الفطر', category: 'الإعلانات + تصاميم', description: 'تصميم تهنئة عيد الفطر', type: 'image', src: './assets/design/eid.webp', thumbnail: './assets/design/eid.webp' },
+            { title: ' إعلان لقلم ازرق جاف', category: 'الإعلانات + تصاميم', description: 'تصميم تخيلي لشركة bic', type: 'image', src: './assets/design/bic.webp', thumbnail: './assets/design/bic.webp' },
+            { title: ' إعلان لـ citycafe', category: 'الإعلانات + تصاميم', description: 'تصميم تخيلي لشركة citycafe', type: 'image', src: './assets/design/citycafesnow.webp', thumbnail: './assets/design/citycafesnow.webp' },
             { title: ' إعلان لـ شاورما', category: 'الإعلانات + تصاميم', description: 'تصميم تخيلي ', type: 'image', src: './assets/design/sha.webp', thumbnail: './assets/design/sha.webp' },
-            { title: ' إعلان لـ سيارة', category: 'الإعلانات + تصاميم', description: 'تصميم تخيلي ', type: 'image', src: './assets/design/gt.webp', thumbnail: './assets/design/gt.png' },
-            { title: '  تصميم تهنئة رأس السنة ', category: 'الإعلانات + تصاميم', description: 'تصميم رسمي لفريق hmk ', type: 'image', src: './assets/design/hap.webp', thumbnail: './assets/design/hap.jpg' },
-            { title: ' تصميم سوشيال ميديا ', category: 'الإعلانات + تصاميم', description: 'تصميم رسمي لفريق الإعلامي الجامعي التطوعي ', type: 'image', src: './assets/design/fp.webp', thumbnail: './assets/design/fp.png' },
+            { title: ' إعلان لـ سيارة', category: 'الإعلانات + تصاميم', description: 'تصميم تخيلي ', type: 'image', src: './assets/design/gt.webp', thumbnail: './assets/design/gt.webp' },
+            { title: '  تصميم تهنئة رأس السنة ', category: 'الإعلانات + تصاميم', description: 'تصميم رسمي لفريق hmk ', type: 'image', src: './assets/design/hap.webp', thumbnail: './assets/design/hap.webp' },
+            { title: ' تصميم سوشيال ميديا ', category: 'الإعلانات + تصاميم', description: 'تصميم رسمي لفريق الإعلامي الجامعي التطوعي ', type: 'image', src: './assets/design/fp.webp', thumbnail: './assets/design/fp.webp' },
             { title: ' تصميم سوشيال ميديا لزجاجة عطر', category: 'الإعلانات + تصاميم', description: 'تصميم تخيلي ', type: 'image', src: './assets/design/de.png', thumbnail: './assets/design/de.png' },
             { title: ' تصميم سوشيال ميديا لذكرى التحرير ', category: 'الإعلانات + تصاميم', description: 'تصميم رسمي ahmedkthprojects ', type: 'image', src: './assets/design/th.png', thumbnail: './assets/design/th.png' },
-            { title: ' تصميم سوشيال ميديا لوجبة طعام ', category: 'الإعلانات + تصاميم', description: 'تصميم تخيلي ', type: 'image', src: './assets/design/bu.webp', thumbnail: './assets/design/bu.png' },
+            { title: ' تصميم سوشيال ميديا لوجبة طعام ', category: 'الإعلانات + تصاميم', description: 'تصميم تخيلي ', type: 'image', src: './assets/design/bu.webp', thumbnail: './assets/design/bu.webp' },
             { title: ' تصميم سوشيال ميديا كريم  ', category: 'الإعلانات + تصاميم', description: 'تصميم تخيلي ', type: 'image', src: './assets/design/cr.jpg', thumbnail: './assets/design/cr.jpg' },
              { title: ' تصميم سوشيال ميديا 2 in 1 cafe ', category: 'الإعلانات + تصاميم', description: ' تصميم تخيلي لشركة city cafe', type: 'image', src: './assets/design/ca.png', thumbnail: './assets/design/ca.png' },
               { title: ' تصميم سوشيال ميديا لساعة ذكية ', category: 'الإعلانات + تصاميم', description: ' تصميم تخيلي', type: 'image', src: './assets/design/p.png', thumbnail: './assets/design/p.png' },
@@ -262,7 +262,7 @@ function generateGallery(category) {
           <div class="card-image">
           ${
         item.type === 'image'
-        ? `<img src="${item.src}" alt="${item.title}" />`
+        ? `<img src="${item.thumbnail || item.src}" alt="${item.title}" loading="lazy" decoding="async" />`
         : item.type === 'video'
         ? `<img src="${item.thumbnail}" alt="${item.title}" />`
         : item.type === 'pdf'
