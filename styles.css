@@ -208,3 +208,19 @@ body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
 @media(max-width:900px){.hero-interactive{grid-template-columns:minmax(0,.8fr) minmax(300px,1.2fr) minmax(0,.8fr);min-height:660px}.hero-visual{height:560px;min-height:440px}}
 @media(max-width:640px){.hero-interactive{display:flex;flex-direction:column;min-height:calc(100svh - 72px);padding:25px 20px 70px}.hero-visual{order:1;width:100%;height:55svh;min-height:370px;max-height:530px;margin:0}.hero-side{order:2;position:absolute;bottom:62px;left:20px;right:20px;text-align:center;max-width:none;opacity:0;pointer-events:none}.hero-interactive.is-designer .hero-side-designer,.hero-interactive.is-engineer .hero-side-engineer{opacity:1;pointer-events:auto}.hero-work-link{margin-top:10px}.reviews-heading{display:block}.reviews-heading p{margin-top:20px}.reviews-toolbar{align-items:flex-start;gap:18px;flex-direction:column}.reviews-list{grid-template-columns:1fr}.about-engineer-photo{width:125px;height:160px}}
 @media(prefers-reduced-motion:reduce){.hero-portrait-designer,.portrait-divider{transition:none!important}}
+
+/* Consistent hero interaction zones: pointer and matching CTA stay on the same side. */
+.hero-interactive{position:relative}
+.hero-side{z-index:5;transition:opacity .28s ease,transform .35s ease}
+.hero-side-designer{grid-column:1;justify-self:start;text-align:left}
+.hero-side-engineer{grid-column:3;justify-self:end;text-align:right}
+.hero-side .hero-work-link{display:inline-flex;position:relative;z-index:7;pointer-events:auto}
+.hero-interactive.is-designer .hero-side-designer{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.hero-interactive.is-designer .hero-side-engineer{opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}
+.hero-interactive.is-engineer .hero-side-engineer{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.hero-interactive.is-engineer .hero-side-designer{opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}
+.google-review-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 20px;border:1px solid var(--line);background:#fff;color:#252525;font:600 12px 'Alexandria',sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.google-review-button svg{width:21px;height:21px;flex:0 0 21px}
+.google-review-button:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(43,27,46,.12)}
+.review-form[hidden]{display:none!important}
+.review-user[hidden]{display:none!important}
