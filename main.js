@@ -269,6 +269,11 @@ const reviewForm = document.getElementById('reviewForm');
 const reviewStatus = document.getElementById('reviewsStatus');
 const reviewList = document.getElementById('reviewsList');
 const reviewSignIn = document.getElementById('reviewSignIn');
+const reviewDialog=document.getElementById('reviewDialog');
+document.getElementById('openReviewDialog')?.addEventListener('click',()=>reviewDialog?.showModal());
+document.getElementById('closeReviewDialog')?.addEventListener('click',()=>reviewDialog?.close());
+reviewDialog?.addEventListener('click',event=>{if(event.target===reviewDialog)reviewDialog.close();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&reviewDialog?.open)reviewDialog.close();});
 let selectedReviewRating = 0;
 let reviewUser = null;
 const setReviewStatus = message => { if (reviewStatus) reviewStatus.textContent = message; };
@@ -328,11 +333,11 @@ reviewForm?.addEventListener('submit',async event=>{
  const {error}=await reviewClient.from('client_reviews').insert({full_name:fullName,avatar_url:avatarUrl,rating:selectedReviewRating,comment,is_public:false});
  if(error){setReviewStatus('تعذّر إرسال التقييم حالياً. حاول مجدداً.');return;}
  reviewForm.reset();selectedReviewRating=0;document.querySelectorAll('#starPicker button').forEach(star=>star.classList.remove('active'));
- setReviewStatus('تم استلام تقييمك وإرساله للمراجعة قبل النشر. شكراً لمشاركتك.');
+ setReviewStatus('تم استلام تقييمك وإرساله للمراجعة قبل النشر. شكراً لمشاركتك.');reviewDialog?.close();
 });
 
 // Visual QA only: sample reviews are never sent to Supabase or stored.
-if (new URLSearchParams(window.location.search).get('review-demo') === '1' && reviewList) {
+if (reviewList && (new URLSearchParams(window.location.search).get('review-demo') === '1' || location.hostname.includes('github.io'))) {
  const demoNotice=document.createElement('p');
  demoNotice.className='review-demo-notice';
  demoNotice.textContent='معاينة تجريبية — هذه التعليقات افتراضية وليست آراء عملاء حقيقية.';
