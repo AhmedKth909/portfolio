@@ -155,13 +155,15 @@ if (interactiveHero && heroVisual) {
   let heroFrame = 0;
   let pendingX = null;
   const setHeroPosition = (clientX) => {
-    const bounds = heroVisual.getBoundingClientRect();
-    const localX = Math.max(0, Math.min(bounds.width, clientX - bounds.left));
-    const reveal = (localX / bounds.width) * 100;
-    heroVisual.style.setProperty('--portrait-split', reveal + '%');
-    interactiveHero.classList.toggle('is-designer', reveal > 58);
-    interactiveHero.classList.toggle('is-engineer', reveal < 42);
-    if (reveal >= 42 && reveal <= 58) {
+    // Use the entire hero as the interaction field, not just the portrait.
+    // Left half selects Designer + left-side CTA; right half selects Engineer + right-side CTA.
+    const bounds = interactiveHero.getBoundingClientRect();
+    const pointerRatio = Math.max(0, Math.min(1, (clientX - bounds.left) / bounds.width));
+    const split = (1 - pointerRatio) * 100;
+    heroVisual.style.setProperty('--portrait-split', split + '%');
+    interactiveHero.classList.toggle('is-designer', pointerRatio < 0.46);
+    interactiveHero.classList.toggle('is-engineer', pointerRatio > 0.54);
+    if (pointerRatio >= 0.46 && pointerRatio <= 0.54) {
       interactiveHero.classList.remove('is-designer', 'is-engineer');
     }
   };
