@@ -33,7 +33,7 @@
         <p class="hero-side-kicker" data-ar="الجانب الإبداعي" data-en="THE CREATIVE SIDE">الجانب الإبداعي</p>
         <h1 data-ar="مصمم" data-en="Designer">مصمم</h1>
         <p data-ar="أحوّل الأفكار إلى لغة بصرية واضحة، من الهوية إلى المحتوى." data-en="I turn ideas into clear visual language, from identity to content.">أحوّل الأفكار إلى لغة بصرية واضحة، من الهوية إلى المحتوى.</p>
-        <span class="hero-side-index">01 — VISUAL THINKING</span>
+        <span class="hero-side-index">01 — VISUAL THINKING</span><a class="hero-work-link" href="#design-work" data-ar="أعمالي ↗" data-en="My work ↗">أعمالي ↗</a>
       </div>
       <div class="hero-visual" id="heroVisual" style="--portrait-split:50%">
         <img class="hero-portrait hero-portrait-engineer" src="assets/images/ahmed_engineer_portrait.png" alt="أحمد بإطلالة رسمية تمثل الجانب الهندسي" fetchpriority="high">
@@ -45,7 +45,7 @@
         <p class="hero-side-kicker" data-ar="الجانب التقني" data-en="THE TECHNICAL SIDE">الجانب التقني</p>
         <h2 data-ar="مهندس" data-en="Engineer">مهندس</h2>
         <p data-ar="أستخدم التفكير الهندسي والبرمجة لبناء حلول عملية وتجارب رقمية." data-en="I use engineering thinking and code to build practical solutions and digital experiences.">أستخدم التفكير الهندسي والبرمجة لبناء حلول عملية وتجارب رقمية.</p>
-        <span class="hero-side-index">02 — COMPUTER ENGINEERING</span>
+        <span class="hero-side-index">02 — COMPUTER ENGINEERING</span><a class="hero-work-link" href="#engineering-work" data-ar="مشاريعي ↗" data-en="My projects ↗">مشاريعي ↗</a>
       </div>
       <div class="hero-bottomline"><span>AHMED KALTHOM</span><span>DESIGN × ENGINEERING</span><a href="#about" data-ar="اكتشف المزيد ↓" data-en="Discover more ↓">اكتشف المزيد ↓</a></div>
     </section>
@@ -64,16 +64,38 @@
 
     <section class="work section-wrap section-block" id="work">
       <div class="section-heading">
-        <div><div class="section-label"><span>02</span><span data-ar="أعمال مختارة" data-en="Selected work">أعمال مختارة</span></div><h2 data-ar="من الفكرة إلى <em>التنفيذ.</em>" data-en="From concept to <em>execution.</em>">من الفكرة إلى <em>التنفيذ.</em></h2></div>
-        <p data-ar="مجموعة من الأعمال والمشاريع التي تمثل مجالات عملي." data-en="A selection of work across my creative and technical interests.">مجموعة من الأعمال والمشاريع التي تمثل مجالات عملي.</p>
+        <div><div class="section-label"><span>02</span><span data-ar="مساران، عقلية واحدة" data-en="Two disciplines, one mindset">مساران، عقلية واحدة</span></div><h2 data-ar="اختر المسار الذي<br><em>تريد استكشافه.</em>" data-en="Choose the side<br><em>you want to explore.</em>">اختر المسار الذي<br><em>تريد استكشافه.</em></h2></div>
+        <p data-ar="واجهة مقسومة إلى عالمين: أعمال بصرية من جهة، ومشاريع هندسية وتقنية من الجهة الأخرى." data-en="A split view of two worlds: visual work on one side, engineering and technology projects on the other.">واجهة مقسومة إلى عالمين: أعمال بصرية من جهة، ومشاريع هندسية وتقنية من الجهة الأخرى.</p>
       </div>
-      <div class="work-filters" role="group" aria-label="تصفية الأعمال">
-        <button class="filter-button active" data-filter="all" data-ar="الكل" data-en="All">الكل</button>
-        <button class="filter-button" data-filter="design" data-ar="التصميم والمحتوى" data-en="Design & Content">التصميم والمحتوى</button>
-        <button class="filter-button" data-filter="engineering" data-ar="الهندسة والتقنية" data-en="Engineering">الهندسة والتقنية</button>
+      <div class="work-curtain" id="workCurtain">
+        <a class="curtain-panel curtain-engineering" href="#engineering-work">
+          <span class="curtain-number">01 / ENGINEERING</span><span class="curtain-symbol" aria-hidden="true">⌘</span>
+          <span class="curtain-title" data-ar="المشاريع التقنية" data-en="Engineering">المشاريع التقنية</span>
+          <span class="curtain-description" data-ar="برمجة، أنظمة، إلكترونيات وتجارب عملية." data-en="Software, systems, electronics and practical experiments.">برمجة، أنظمة، إلكترونيات وتجارب عملية.</span>
+          <span class="curtain-cta" data-ar="استكشف المشاريع ↗" data-en="Explore projects ↗">استكشف المشاريع ↗</span>
+        </a>
+        <div class="curtain-seam" aria-hidden="true"><span>✳</span></div>
+        <a class="curtain-panel curtain-design" href="#design-work">
+          <span class="curtain-number">02 / DESIGN</span><span class="curtain-symbol" aria-hidden="true">✳</span>
+          <span class="curtain-title" data-ar="أعمال التصميم" data-en="Design work">أعمال التصميم</span>
+          <span class="curtain-description" data-ar="هويات بصرية، تصاميم ومحتوى مرئي." data-en="Visual identities, graphic design and video content.">هويات بصرية، تصاميم ومحتوى مرئي.</span>
+          <span class="curtain-cta" data-ar="استكشف الأعمال ↗" data-en="Explore work ↗">استكشف الأعمال ↗</span>
+        </a>
       </div>
-      <div class="work-grid" id="workGrid"></div>
-      <p class="engineering-note" id="engineeringNote" hidden data-ar="سيتم إضافة المشاريع الهندسية بعد تجهيز مواد العرض الخاصة بها." data-en="Engineering projects will appear here once their presentation materials are ready.">سيتم إضافة المشاريع الهندسية بعد تجهيز مواد العرض الخاصة بها.</p>
+      <div class="discipline-section design-discipline" id="design-work">
+        <div class="discipline-heading"><div><span class="discipline-kicker">02A / VISUAL PRACTICE</span><h3 data-ar="التصميم والمحتوى" data-en="Design & content">التصميم والمحتوى</h3></div><span data-ar="أعمال مختارة" data-en="Selected work">أعمال مختارة</span></div>
+        <div class="work-filters" role="group" aria-label="تصفية أعمال التصميم">
+          <button class="filter-button active" data-filter="all" data-ar="الكل" data-en="All">الكل</button>
+          <button class="filter-button" data-filter="design" data-ar="التصميم" data-en="Design">التصميم</button>
+          <button class="filter-button" data-filter="editing" data-ar="المونتاج" data-en="Video editing">المونتاج</button>
+        </div>
+        <div class="work-grid" id="workGrid"></div>
+      </div>
+      <div class="discipline-section engineering-discipline" id="engineering-work">
+        <div class="discipline-heading"><div><span class="discipline-kicker">02B / TECHNICAL PRACTICE</span><h3 data-ar="الهندسة والتقنية" data-en="Engineering & technology">الهندسة والتقنية</h3></div><span data-ar="مشاريع ومستودعات" data-en="Projects & repositories">مشاريع ومستودعات</span></div>
+        <div class="engineering-grid" id="engineeringGrid"></div>
+        <div class="repository-archive"><span class="discipline-kicker">MORE REPOSITORIES</span><p data-ar="مستودعات تعليمية وتجارب وأعمال مساندة." data-en="Learning repositories, experiments and supporting work.">مستودعات تعليمية وتجارب وأعمال مساندة.</p><div class="repository-links" id="repositoryLinks"></div></div>
+      </div>
     </section>
 
     <section class="services section-wrap section-block" id="services">
