@@ -147,3 +147,31 @@ filterButtons.forEach((button) => {
 });
 languageToggle.addEventListener('click', () => setLanguage(currentLanguage === 'ar' ? 'en' : 'ar'));
 renderWork();
+
+
+// Cursor-driven portrait reveal: designer on the left, engineer on the right.
+const interactiveHero = document.querySelector('.hero-interactive');
+const heroVisual = document.getElementById('heroVisual');
+if (interactiveHero && heroVisual) {
+  const setHeroPosition = (clientX) => {
+    const bounds = heroVisual.getBoundingClientRect();
+    const localX = Math.max(0, Math.min(bounds.width, clientX - bounds.left));
+    const reveal = 100 - (localX / bounds.width) * 100;
+    heroVisual.style.setProperty('--portrait-split', reveal + '%');
+    interactiveHero.classList.toggle('is-designer', reveal > 58);
+    interactiveHero.classList.toggle('is-engineer', reveal < 42);
+    if (reveal >= 42 && reveal <= 58) {
+      interactiveHero.classList.remove('is-designer', 'is-engineer');
+    }
+  };
+  interactiveHero.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse' || event.pointerType === 'pen') setHeroPosition(event.clientX);
+  });
+  heroVisual.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch') setHeroPosition(event.clientX);
+  });
+  interactiveHero.addEventListener('pointerleave', () => {
+    heroVisual.style.setProperty('--portrait-split', '50%');
+    interactiveHero.classList.remove('is-designer', 'is-engineer');
+  });
+}
