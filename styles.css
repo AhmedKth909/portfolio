@@ -123,3 +123,41 @@ a{color:inherit;text-decoration:none}.site-header{width:var(--page);height:88px;
 /* Keep both galleries behind the curtain until a visitor chooses a discipline. */
 .discipline-section{display:none}
 .discipline-section.is-active{display:block}
+
+/* Refined hero compositing and motion */
+.hero-interactive{background:radial-gradient(ellipse at 50% 70%,rgba(232,89,43,.07),transparent 42%),var(--paper)}
+.hero-visual{width:min(100%,760px);justify-self:center;align-self:end}
+.hero-portrait{object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply}
+.hero-portrait-designer{clip-path:inset(0 calc(100% - var(--portrait-split)) 0 0);transition:clip-path .42s cubic-bezier(.22,.7,.2,1);will-change:clip-path}
+.portrait-divider{transition:left .42s cubic-bezier(.22,.7,.2,1);box-shadow:0 0 12px rgba(43,27,46,.12)}
+.hero-side{transition:opacity .42s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.hero-interactive.is-designer .hero-side-engineer{opacity:0;transform:translateX(-22px)}
+.hero-interactive.is-engineer .hero-side-designer{opacity:0;transform:translateX(22px)}
+.hero-interactive:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:radial-gradient(circle at 18% 22%,rgba(181,201,76,.12),transparent 17%),radial-gradient(circle at 82% 72%,rgba(232,89,43,.1),transparent 20%);animation:hero-atmosphere 13s ease-in-out infinite alternate}
+@keyframes hero-atmosphere{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1%,1%,0) scale(1.05)}}
+.about-intro{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.about-name{font-size:clamp(22px,3vw,34px);font-weight:800}
+.about-role{font-size:11px;color:var(--green)}
+.about-content{grid-template-columns:1.1fr .9fr}
+.about-side p{max-width:570px}
+.nav-service-wrap{position:relative}
+.nav-service-wrap>a{color:var(--muted);font-size:12px;font-weight:600}
+.services-menu{position:absolute;top:calc(100% + 17px);inset-inline-start:0;min-width:220px;padding:8px;background:var(--paper);border:1px solid var(--line);box-shadow:0 16px 36px rgba(43,27,46,.13);display:none;z-index:30}
+.nav-service-wrap:focus-within .services-menu,.nav-service-wrap:hover .services-menu,.nav-service-wrap.menu-open .services-menu{display:grid}
+.services-menu a{padding:10px 12px;font-size:10px;transition:background .2s,transform .2s}
+.services-menu a:hover{background:#eee7dc;transform:translateX(-3px)}
+.service-category{scroll-margin-top:110px;margin-bottom:36px}
+.service-category-label{display:block;color:var(--green);font:600 10px 'Space Grotesk',sans-serif;letter-spacing:.13em;margin-bottom:14px}
+.service-row{grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:18px}
+.service-action{font-size:10px;font-weight:700;color:var(--green);white-space:nowrap;border-bottom:1px solid var(--line);padding-bottom:5px}
+.service-row:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(43,27,46,.07)}
+.service-row{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s}
+.curtain-panel{transform-style:preserve-3d;box-shadow:0 10px 0 rgba(43,27,46,.06);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .35s,background .35s,box-shadow .35s}
+.curtain-panel:hover{transform:perspective(900px) rotateY(-2deg) translateY(-5px) scale(1.015);box-shadow:0 18px 34px rgba(43,27,46,.14)}
+.engineering-card,.work-card{transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s}
+.engineering-card:hover,.work-card:hover{transform:translateY(-7px) rotateX(1deg);box-shadow:0 18px 34px rgba(43,27,46,.12)}
+.page-noise{opacity:.17}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 15%,rgba(181,201,76,.08),transparent 25%),radial-gradient(ellipse at 85% 70%,rgba(232,89,43,.07),transparent 28%);animation:page-drift 24s ease-in-out infinite alternate}
+@keyframes page-drift{from{transform:translate3d(-1.5%,0,0) rotate(0)}to{transform:translate3d(1.5%,1%,0) rotate(3deg)}}
+@media(max-width:700px){.service-row{grid-template-columns:30px minmax(0,1fr);gap:10px}.service-action{grid-column:2;justify-self:start;margin-top:3px}.services-menu{inset-inline-start:auto;inset-inline-end:0}}
+@media(prefers-reduced-motion:reduce){.hero-interactive:after,body:before{animation:none!important}.hero-portrait-designer,.portrait-divider,.hero-side,.curtain-panel,.engineering-card,.work-card{transition:none!important}}
