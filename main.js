@@ -92,8 +92,8 @@ const languageToggle = document.getElementById('languageToggle');
 let currentLanguage = 'ar';
 
 function renderWork(filter = 'all') {
-  grid.innerHTML = '';
   if (!grid) return;
+  grid.innerHTML = '';
   const items = filter === 'editing' ? galleryData.editing.items : filter === 'design' ? galleryData.design.items : [...galleryData.design.items, ...galleryData.editing.items];
   const fragment = document.createDocumentFragment();
   items.forEach((item) => {
@@ -178,14 +178,14 @@ if (interactiveHero && heroVisual) {
 
 // Engineering portfolio: verified repository names and conservative project summaries.
 const engineeringProjects = [
- {name:'SABK',type:'WEB PLATFORM',icon:'⌘',description:'منصة وأدوات رقمية؛ تتضمن مستودعاً منظماً لتطبيق SABK.',repo:'https://github.com/AhmedKth909/SABK',live:'https://sabk-edh.pages.dev/',liveLabel:'Live platform'},
- {name:'DawaLink',type:'WEB APPLICATION',icon:'✚',description:'تطبيق ويب منشور على Cloudflare Pages، مع مستودع المشروع على GitHub.',repo:'https://github.com/AhmedKth909/dawa-link',live:'https://dawa-linkk.pages.dev/',liveLabel:'Live demo'},
- {name:'Decision Engine',type:'AI / OPTIMIZATION',icon:'⌬',description:'محرك دعم قرار يحوّل السيناريو العربي إلى بيانات منظمة، ثم يحسب خطة توزيع مثلى باستخدام MILP.',repo:'https://github.com/AhmedKth909/decision-engine'},
- {name:'Basir — ReadEye',type:'AI / ACCESSIBILITY',icon:'◉',description:'قارئ عربي ذكي يعمل محلياً: OCR، تصحيح نص باستخدام Qwen، ثم تحويل النص إلى كلام.',repo:'https://github.com/AhmedKth909/Basir-ReadEye'},
- {name:'Wi-Fi Radar ESP32',type:'IOT / ESP32',icon:'⌁',description:'تجربة لاستخدام Wi-Fi CSI على ESP32 لرصد تغيّرات الحركة وعرض الإشارات عبر Serial Plotter.',repo:'https://github.com/AhmedKth909/wifi-radar-esp32'},
- {name:'ElectroKit',type:'ELECTRONICS',icon:'ϟ',description:'مستودع مشروع إلكتروني؛ تفاصيل العرض والتوثيق يمكن إضافتها عند تجهيز وصف المشروع.',repo:'https://github.com/AhmedKth909/electrokit'},
- {name:'HMK Campus 3D',type:'3D / WEB',icon:'◇',description:'مشروع يحمل تجربة أو تصوراً ثلاثي الأبعاد لحرم كلية الهمك.',repo:'https://github.com/AhmedKth909/HMK-Campus-3D'},
- {name:'Smart Fire Detection',type:'EMBEDDED / IOT',icon:'♨',description:'مشروع للكشف الذكي عن الحرائق؛ تفاصيل المكونات والآلية تحتاج توثيقاً من ملفات المشروع.',repo:'https://github.com/AhmedKth909/smart-fire-detection-system'}
+ {name:'SABK',type:'WEB PLATFORM',icon:'⌘',art:'dashboard',description:'منصة وأدوات رقمية؛ تتضمن مستودعاً منظماً لتطبيق SABK.',repo:'https://github.com/AhmedKth909/SABK',live:'https://sabk-edh.pages.dev/',liveLabel:'Live platform'},
+ {name:'DawaLink',type:'WEB APPLICATION',icon:'✚',art:'medical',description:'تطبيق ويب منشور على Cloudflare Pages، مع مستودع المشروع على GitHub.',repo:'https://github.com/AhmedKth909/dawa-link',live:'https://dawa-linkk.pages.dev/',liveLabel:'Live demo'},
+ {name:'Decision Engine',type:'AI / OPTIMIZATION',icon:'⌬',art:'network',description:'محرك دعم قرار يحوّل السيناريو العربي إلى بيانات منظمة، ثم يحسب خطة توزيع مثلى باستخدام MILP.',repo:'https://github.com/AhmedKth909/decision-engine'},
+ {name:'Basir — ReadEye',type:'AI / ACCESSIBILITY',icon:'◉',art:'reader',description:'قارئ عربي ذكي يعمل محلياً: OCR، تصحيح نص باستخدام Qwen، ثم تحويل النص إلى كلام.',repo:'https://github.com/AhmedKth909/Basir-ReadEye'},
+ {name:'Wi-Fi Radar ESP32',type:'IOT / ESP32',icon:'⌁',art:'radar',description:'تجربة لاستخدام Wi-Fi CSI على ESP32 لرصد تغيّرات الحركة وعرض الإشارات عبر Serial Plotter.',repo:'https://github.com/AhmedKth909/wifi-radar-esp32'},
+ {name:'ElectroKit',type:'ELECTRONICS',icon:'ϟ',art:'circuit',description:'مستودع مشروع إلكتروني؛ تفاصيل العرض والتوثيق يمكن إضافتها عند تجهيز وصف المشروع.',repo:'https://github.com/AhmedKth909/electrokit'},
+ {name:'HMK Campus 3D',type:'3D / WEB',icon:'◇',art:'cube',description:'مشروع يحمل تجربة أو تصوراً ثلاثي الأبعاد لحرم كلية الهمك.',repo:'https://github.com/AhmedKth909/HMK-Campus-3D'},
+ {name:'Smart Fire Detection',type:'EMBEDDED / IOT',icon:'♨',art:'fire',description:'مشروع للكشف الذكي عن الحرائق؛ تفاصيل المكونات والآلية تحتاج توثيقاً من ملفات المشروع.',repo:'https://github.com/AhmedKth909/smart-fire-detection-system'}
 ];
 const archiveRepositories = [
  ['Chess-Game','https://github.com/AhmedKth909/Chess-Game'],
@@ -197,13 +197,43 @@ const archiveRepositories = [
  ['course','https://github.com/AhmedKth909/course']
 ];
 const engineeringGrid = document.getElementById('engineeringGrid');
+const artwork = {
+ dashboard:'<rect x="20" y="22" width="220" height="136" rx="8"/><path d="M20 48h220M38 69h72v67H38zM125 69h95v12h-95zM125 91h70v8h-70zM125 109h82v8h-82z"/>',
+ medical:'<rect x="34" y="18" width="192" height="144" rx="12"/><path d="M130 53v74M93 90h74"/><circle cx="130" cy="90" r="48"/>',
+ network:'<path d="M130 28 205 70v70l-75 42-75-42V70z"/><circle cx="130" cy="90" r="18"/><circle cx="75" cy="67" r="8"/><circle cx="190" cy="62" r="8"/><circle cx="185" cy="137" r="8"/><path d="m85 72 29 13m33-2 34-17m-42 38 36 27"/>',
+ reader:'<rect x="42" y="18" width="176" height="144" rx="10"/><path d="M68 49h124M68 69h90M68 89h110M68 109h76"/><path d="M160 111h28v28h-28z"/>',
+ radar:'<circle cx="130" cy="90" r="62"/><circle cx="130" cy="90" r="39"/><circle cx="130" cy="90" r="14"/><path d="m130 90 43-45M130 28v124M68 90h124"/>',
+ circuit:'<path d="M45 40h55v35h60V40h40M45 140h55v-35h60v35h40"/><circle cx="45" cy="40" r="7"/><circle cx="200" cy="40" r="7"/><circle cx="45" cy="140" r="7"/><circle cx="200" cy="140" r="7"/><rect x="105" y="72" width="50" height="36" rx="5"/>',
+ cube:'<path d="m130 24 68 38v76l-68 38-68-38V62zM130 24v76m68-38-68 38-68-38m68 38v76"/>',
+ fire:'<path d="M132 26c8 30-10 34-2 53 8-8 17-17 18-31 34 31 43 57 29 83-10 20-29 31-49 31-29 0-51-20-51-48 0-20 12-37 30-54-2 21 5 31 13 36 14-24 0-42 12-70z"/>'
+};
+function projectArt(project){
+ const art=artwork[project.art] || artwork.circuit;
+ return '<div class="project-art project-art-'+project.art+'" aria-hidden="true"><svg viewBox="0 0 260 180" role="img"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+art+'</g><circle cx="225" cy="25" r="3" fill="#E8592B"/><circle cx="34" cy="151" r="4" fill="#B5C94C"/></svg><span>'+project.type+'</span></div>';
+}
 if (engineeringGrid) {
  engineeringGrid.innerHTML = engineeringProjects.map(project => {
    const live = project.live ? '<a href="'+project.live+'" target="_blank" rel="noopener noreferrer">'+project.liveLabel+' ↗</a>' : '';
-   return '<article class="engineering-card"><div class="repo-icon" aria-hidden="true">'+project.icon+'</div><span class="repo-type">'+project.type+'</span><h4>'+project.name+'</h4><p>'+project.description+'</p><div class="repo-actions">'+live+'<a href="'+project.repo+'" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>';
+   return '<article class="engineering-card">'+projectArt(project)+'<div class="engineering-card-body"><span class="repo-type">'+project.type+'</span><h4>'+project.name+'</h4><p>'+project.description+'</p><div class="repo-actions">'+live+'<a href="'+project.repo+'" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>';
  }).join('');
 }
 const repositoryLinks = document.getElementById('repositoryLinks');
 if (repositoryLinks) {
  repositoryLinks.innerHTML = archiveRepositories.map(([name,url]) => '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a>').join('');
 }
+
+
+// Curtain selection: open one discipline as the active portfolio view.
+document.querySelectorAll('.curtain-panel').forEach(panel => {
+ panel.addEventListener('click', event => {
+   event.preventDefault();
+   const isDesign = panel.classList.contains('curtain-design');
+   const target = document.getElementById(isDesign ? 'design-work' : 'engineering-work');
+   const other = document.getElementById(isDesign ? 'engineering-work' : 'design-work');
+   document.querySelectorAll('.curtain-panel').forEach(item => item.classList.toggle('is-selected', item === panel));
+   document.getElementById('workCurtain')?.classList.add('has-selection');
+   target?.classList.add('is-active');
+   other?.classList.remove('is-active');
+   target?.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'start'});
+ });
+});
