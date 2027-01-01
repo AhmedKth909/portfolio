@@ -242,3 +242,40 @@ body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
 .reviews-list{margin-top:22px}
 .review-card{min-height:180px;align-content:start}
 .review-card-comment{white-space:pre-wrap}
+
+
+/* Minimal 3-second welcome screen */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #2B1B2E;
+  color: #F7F3EC;
+  opacity: 1;
+  visibility: visible;
+  animation: welcome-screen-exit 3s ease forwards;
+  pointer-events: none;
+}
+.welcome-screen p {
+  margin: 0;
+  font-family: 'Alexandria', sans-serif;
+  font-size: clamp(1.15rem, 3vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.7;
+  text-align: center;
+  animation: welcome-text-in 650ms ease both;
+}
+@keyframes welcome-text-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes welcome-screen-exit {
+  0%, 82% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-screen, .welcome-screen p { animation-duration: 1ms; }
+}
