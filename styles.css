@@ -224,3 +224,8 @@ body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
 .google-review-button:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(43,27,46,.12)}
 .review-form[hidden]{display:none!important}
 .review-user[hidden]{display:none!important}
+
+/* Official brand logo */
+.site-header .wordmark{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex:0 0 48px;overflow:hidden}
+.site-header .wordmark img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:640px){.site-header .wordmark{width:40px;height:40px;flex-basis:40px}}
