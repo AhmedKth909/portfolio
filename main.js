@@ -93,9 +93,8 @@ let currentLanguage = 'ar';
 
 function renderWork(filter = 'all') {
   grid.innerHTML = '';
-  note.hidden = filter !== 'engineering';
-  if (filter === 'engineering') return;
-  const items = [...galleryData.design.items, ...galleryData.editing.items];
+  if (!grid) return;
+  const items = filter === 'editing' ? galleryData.editing.items : filter === 'design' ? galleryData.design.items : [...galleryData.design.items, ...galleryData.editing.items];
   const fragment = document.createDocumentFragment();
   items.forEach((item) => {
     const card = document.createElement('a');
@@ -156,7 +155,7 @@ if (interactiveHero && heroVisual) {
   const setHeroPosition = (clientX) => {
     const bounds = heroVisual.getBoundingClientRect();
     const localX = Math.max(0, Math.min(bounds.width, clientX - bounds.left));
-    const reveal = 100 - (localX / bounds.width) * 100;
+    const reveal = (localX / bounds.width) * 100;
     heroVisual.style.setProperty('--portrait-split', reveal + '%');
     interactiveHero.classList.toggle('is-designer', reveal > 58);
     interactiveHero.classList.toggle('is-engineer', reveal < 42);
@@ -174,4 +173,37 @@ if (interactiveHero && heroVisual) {
     heroVisual.style.setProperty('--portrait-split', '50%');
     interactiveHero.classList.remove('is-designer', 'is-engineer');
   });
+}
+
+
+// Engineering portfolio: verified repository names and conservative project summaries.
+const engineeringProjects = [
+ {name:'SABK',type:'WEB PLATFORM',icon:'⌘',description:'منصة وأدوات رقمية؛ تتضمن مستودعاً منظماً لتطبيق SABK.',repo:'https://github.com/AhmedKth909/SABK',live:'https://sabk-edh.pages.dev/',liveLabel:'Live platform'},
+ {name:'DawaLink',type:'WEB APPLICATION',icon:'✚',description:'تطبيق ويب منشور على Cloudflare Pages، مع مستودع المشروع على GitHub.',repo:'https://github.com/AhmedKth909/dawa-link',live:'https://dawa-linkk.pages.dev/',liveLabel:'Live demo'},
+ {name:'Decision Engine',type:'AI / OPTIMIZATION',icon:'⌬',description:'محرك دعم قرار يحوّل السيناريو العربي إلى بيانات منظمة، ثم يحسب خطة توزيع مثلى باستخدام MILP.',repo:'https://github.com/AhmedKth909/decision-engine'},
+ {name:'Basir — ReadEye',type:'AI / ACCESSIBILITY',icon:'◉',description:'قارئ عربي ذكي يعمل محلياً: OCR، تصحيح نص باستخدام Qwen، ثم تحويل النص إلى كلام.',repo:'https://github.com/AhmedKth909/Basir-ReadEye'},
+ {name:'Wi-Fi Radar ESP32',type:'IOT / ESP32',icon:'⌁',description:'تجربة لاستخدام Wi-Fi CSI على ESP32 لرصد تغيّرات الحركة وعرض الإشارات عبر Serial Plotter.',repo:'https://github.com/AhmedKth909/wifi-radar-esp32'},
+ {name:'ElectroKit',type:'ELECTRONICS',icon:'ϟ',description:'مستودع مشروع إلكتروني؛ تفاصيل العرض والتوثيق يمكن إضافتها عند تجهيز وصف المشروع.',repo:'https://github.com/AhmedKth909/electrokit'},
+ {name:'HMK Campus 3D',type:'3D / WEB',icon:'◇',description:'مشروع يحمل تجربة أو تصوراً ثلاثي الأبعاد لحرم كلية الهمك.',repo:'https://github.com/AhmedKth909/HMK-Campus-3D'},
+ {name:'Smart Fire Detection',type:'EMBEDDED / IOT',icon:'♨',description:'مشروع للكشف الذكي عن الحرائق؛ تفاصيل المكونات والآلية تحتاج توثيقاً من ملفات المشروع.',repo:'https://github.com/AhmedKth909/smart-fire-detection-system'}
+];
+const archiveRepositories = [
+ ['Chess-Game','https://github.com/AhmedKth909/Chess-Game'],
+ ['mywebsite','https://github.com/AhmedKth909/mywebsite'],
+ ['CE-ESY-assignments','https://github.com/AhmedKth909/CE-ESY-assignments'],
+ ['alkhawarezmi_Social_media_links','https://github.com/AhmedKth909/alkhawarezmi_Social_media_links'],
+ ['Git_Course45','https://github.com/AhmedKth909/Git_Course45'],
+ ['GIT_COURS45','https://github.com/AhmedKth909/GIT_COURS45'],
+ ['course','https://github.com/AhmedKth909/course']
+];
+const engineeringGrid = document.getElementById('engineeringGrid');
+if (engineeringGrid) {
+ engineeringGrid.innerHTML = engineeringProjects.map(project => {
+   const live = project.live ? '<a href="'+project.live+'" target="_blank" rel="noopener noreferrer">'+project.liveLabel+' ↗</a>' : '';
+   return '<article class="engineering-card"><div class="repo-icon" aria-hidden="true">'+project.icon+'</div><span class="repo-type">'+project.type+'</span><h4>'+project.name+'</h4><p>'+project.description+'</p><div class="repo-actions">'+live+'<a href="'+project.repo+'" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>';
+ }).join('');
+}
+const repositoryLinks = document.getElementById('repositoryLinks');
+if (repositoryLinks) {
+ repositoryLinks.innerHTML = archiveRepositories.map(([name,url]) => '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a>').join('');
 }
