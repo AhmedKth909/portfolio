@@ -264,9 +264,9 @@ function generateGallery(category) {
         item.type === 'image'
         ? `<img src="${item.thumbnail || item.src}" alt="${item.title}" loading="lazy" decoding="async" />`
         : item.type === 'video'
-        ? `<img src="${item.thumbnail}" alt="${item.title}" />`
+        ? `<img src="${item.thumbnail}" alt="${item.title}" loading="lazy" decoding="async" />`
         : item.type === 'pdf'
-        ? `<img src="${item.thumbnail}" onerror="this.style.border='3px solid red'" />`
+        ? `<img src="${item.thumbnail}" alt="${item.title}" loading="lazy" decoding="async" />`
         : ''
     }
     </div>
