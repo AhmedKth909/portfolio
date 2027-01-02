@@ -146,6 +146,8 @@ function setLanguage(language) {
   document.documentElement.lang = language;
   document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   document.body.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-ar-label][data-en-label]').forEach(element=>element.setAttribute('aria-label',element.dataset[language+'Label']));
+  document.querySelectorAll('[data-ar-alt][data-en-alt]').forEach(element=>element.alt=element.dataset[language+'Alt']);
   document.querySelectorAll('[data-ar][data-en]').forEach((element) => {
     const value = element.dataset[language];
     if (value !== undefined) element.innerHTML = value;
@@ -236,7 +238,7 @@ function renderEngineeringProjects(){
  if (!engineeringGrid) return;
  engineeringGrid.innerHTML = engineeringProjects.map(project => {
    const live = project.live ? '<a href="'+project.live+'" target="_blank" rel="noopener noreferrer">'+project.liveLabel+' ↗</a>' : '';
-   return '<article class="engineering-card">'+projectArt(project)+'<div class="engineering-card-body"><span class="repo-type">'+project.type+'</span><h4>'+project.name+'</h4><p>'+project.description+'</p><div class="repo-actions">'+live+'<a href="'+project.repo+'" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>';
+   return '<article class="engineering-card">'+projectArt(project)+'<div class="engineering-card-body"><span class="repo-type">'+project.type+'</span><h4>'+project.name+'</h4><p>'+(currentLanguage==='en'?(project.descriptionEn||project.description):project.description)+'</p><div class="repo-actions">'+live+'<a href="'+project.repo+'" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>';
  }).join('');
 }
 renderEngineeringProjects();
