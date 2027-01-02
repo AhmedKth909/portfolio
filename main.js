@@ -90,13 +90,18 @@ const note = document.getElementById('engineeringNote');
 const filterButtons = [...document.querySelectorAll('.filter-button')];
 const languageToggle = document.getElementById('languageToggle');
 let currentLanguage = 'ar';
+let activeFilter = 'all';
+let showAllWork = false;
+const WORK_PREVIEW_COUNT = 6;
 
-function renderWork(filter = 'all') {
+function renderWork(filter = activeFilter) {
   if (!grid) return;
+  activeFilter = filter;
   grid.innerHTML = '';
   const items = filter === 'editing' ? galleryData.editing.items : filter === 'design' ? galleryData.design.items : [...galleryData.design.items, ...galleryData.editing.items];
   const fragment = document.createDocumentFragment();
-  items.forEach((item) => {
+  const visibleItems = showAllWork ? items : items.slice(0, WORK_PREVIEW_COUNT);
+  visibleItems.forEach((item) => {
     const card = document.createElement('a');
     card.className = 'work-card';
     card.href = item.src;
@@ -106,7 +111,7 @@ function renderWork(filter = 'all') {
     thumb.className = 'work-thumb';
     const img = document.createElement('img');
     img.src = item.thumbnail || item.src;
-    img.alt = item.title;
+    img.alt = currentLanguage === 'en' ? (item.titleEn || item.title) : item.title;
     img.loading = 'lazy';
     img.decoding = 'async';
     thumb.appendChild(img);
@@ -115,18 +120,25 @@ function renderWork(filter = 'all') {
     const type = document.createElement('span');
     type.textContent = item.type === 'video' ? 'VIDEO / EDITING' : item.type.toUpperCase();
     const title = document.createElement('h3');
-    title.textContent = item.title.trim();
+    title.textContent = (currentLanguage === 'en' ? (item.titleEn || item.title) : item.title).trim();
     const description = document.createElement('p');
-    description.textContent = item.description.trim();
+    description.textContent = (currentLanguage === 'en' ? (item.descriptionEn || item.description) : item.description).trim();
     meta.append(type, title, description);
     card.append(thumb, meta);
     fragment.appendChild(card);
   });
   grid.appendChild(fragment);
+  const showAllButton = document.getElementById('showAllWork');
+  if (showAllButton) {
+    showAllButton.hidden = items.length <= WORK_PREVIEW_COUNT;
+    showAllButton.textContent = showAllWork ? (currentLanguage === 'ar' ? 'عرض أقل' : 'Show less') : (currentLanguage === 'ar' ? 'عرض الكل' : 'Show all');
+    showAllButton.setAttribute('aria-expanded', String(showAllWork));
+  }
 }
 
 function setLanguage(language) {
   currentLanguage = language;
+  renderWork(activeFilter);
   document.documentElement.lang = language;
   document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   document.body.dir = language === 'ar' ? 'rtl' : 'ltr';
@@ -141,10 +153,12 @@ function setLanguage(language) {
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
     filterButtons.forEach((item) => item.classList.toggle('active', item === button));
+    showAllWork = false;
     renderWork(button.dataset.filter);
   });
 });
 languageToggle.addEventListener('click', () => setLanguage(currentLanguage === 'ar' ? 'en' : 'ar'));
+document.getElementById('showAllWork')?.addEventListener('click',()=>{showAllWork=!showAllWork;renderWork(activeFilter);});
 renderWork();
 
 
