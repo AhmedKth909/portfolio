@@ -187,19 +187,15 @@ const engineeringProjects = [
  {name:'Decision Engine',type:'AI / OPTIMIZATION',icon:'⌬',art:'network',description:'محرك دعم قرار يحوّل السيناريو العربي إلى بيانات منظمة، ثم يحسب خطة توزيع مثلى باستخدام MILP.',repo:'https://github.com/AhmedKth909/decision-engine'},
  {name:'Basir — ReadEye',type:'AI / ACCESSIBILITY',icon:'◉',art:'reader',description:'قارئ عربي ذكي يعمل محلياً: OCR، تصحيح نص باستخدام Qwen، ثم تحويل النص إلى كلام.',repo:'https://github.com/AhmedKth909/Basir-ReadEye'},
  {name:'Wi-Fi Radar ESP32',type:'IOT / ESP32',icon:'⌁',art:'radar',description:'تجربة لاستخدام Wi-Fi CSI على ESP32 لرصد تغيّرات الحركة وعرض الإشارات عبر Serial Plotter.',repo:'https://github.com/AhmedKth909/wifi-radar-esp32'},
- {name:'ElectroKit',type:'ELECTRONICS',icon:'ϟ',art:'circuit',description:'مستودع مشروع إلكتروني؛ تفاصيل العرض والتوثيق يمكن إضافتها عند تجهيز وصف المشروع.',repo:'https://github.com/AhmedKth909/electrokit'},
- {name:'HMK Campus 3D',type:'3D / WEB',icon:'◇',art:'cube',description:'مشروع يحمل تجربة أو تصوراً ثلاثي الأبعاد لحرم كلية الهمك.',repo:'https://github.com/AhmedKth909/HMK-Campus-3D'},
- {name:'Smart Fire Detection',type:'EMBEDDED / IOT',icon:'♨',art:'fire',description:'مشروع للكشف الذكي عن الحرائق؛ تفاصيل المكونات والآلية تحتاج توثيقاً من ملفات المشروع.',repo:'https://github.com/AhmedKth909/smart-fire-detection-system'}
+ {name:'ElectroKit',type:'ELECTRONICS',icon:'ϟ',art:'circuit',description:'أدوات هندسة كهربائية وإلكترونية.',repo:'https://github.com/AhmedKth909/electrokit'},
+ {name:'HMK Campus 3D',type:'3D / WEB',icon:'◇',art:'cube',description:'تصوّر ثلاثي الأبعاد لحرم كلية الهمك.',repo:'https://github.com/AhmedKth909/HMK-Campus-3D'},
+ {name:'Smart Fire Detection',type:'EMBEDDED / IOT',icon:'♨',art:'fire',description:'مشروع للكشف الذكي عن الحرائق.',repo:'https://github.com/AhmedKth909/smart-fire-detection-system'}
 ];
 const archiveRepositories = [
  ['Chess-Game','https://github.com/AhmedKth909/Chess-Game'],
  ['mywebsite','https://github.com/AhmedKth909/mywebsite'],
  ['CE-ESY-assignments','https://github.com/AhmedKth909/CE-ESY-assignments'],
- ['alkhawarezmi_Social_media_links','https://github.com/AhmedKth909/alkhawarezmi_Social_media_links'],
- ['Git_Course45','https://github.com/AhmedKth909/Git_Course45'],
- ['GIT_COURS45','https://github.com/AhmedKth909/GIT_COURS45'],
- ['course','https://github.com/AhmedKth909/course']
-];
+ ['alkhawarezmi_Social_media_links','https://github.com/AhmedKth909/alkhawarezmi_Social_media_links'],];
 const engineeringGrid = document.getElementById('engineeringGrid');
 const artwork = {
  dashboard:'<rect x="20" y="22" width="220" height="136" rx="8"/><path d="M20 48h220M38 69h72v67H38zM125 69h95v12h-95zM125 91h70v8h-70zM125 109h82v8h-82z"/>',
