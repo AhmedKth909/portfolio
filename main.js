@@ -330,3 +330,20 @@ if (reviewList) {
   document.getElementById('reviewsAverage').textContent = count ? average.toFixed(1) : '—';
 }
 
+
+/* T2 — Mobile navigation behavior */
+const mobileMenuToggle=document.getElementById('mobileMenuToggle');
+const mainNavigation=document.getElementById('mainNavigation');
+function closeMobileNavigation(){
+ mainNavigation?.classList.remove('mobile-open');
+ mobileMenuToggle?.setAttribute('aria-expanded','false');
+ mobileMenuToggle?.setAttribute('aria-label',currentLanguage==='ar'?'فتح قائمة التنقل':'Open navigation menu');
+}
+mobileMenuToggle?.addEventListener('click',()=>{
+ const open=mobileMenuToggle.getAttribute('aria-expanded')!=='true';
+ mobileMenuToggle.setAttribute('aria-expanded',String(open));
+ mainNavigation?.classList.toggle('mobile-open',open);
+ mobileMenuToggle.setAttribute('aria-label',open?(currentLanguage==='ar'?'إغلاق قائمة التنقل':'Close navigation menu'):(currentLanguage==='ar'?'فتح قائمة التنقل':'Open navigation menu'));
+});
+mainNavigation?.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMobileNavigation));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMobileNavigation();});
