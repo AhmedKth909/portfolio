@@ -68,8 +68,8 @@ const galleryData = {
         items: [
 { title: '  سلسلة لصانعة محتوى', titleEn: 'Content Creator Series', category: 'Reels', description: 'سلسلة عن ui/ux ', descriptionEn: 'A series about UI/UX.', type: 'video', src: 'https://drive.google.com/file/d/11HQRpqmMNtu1cdCcAAKSSz2ZkrgNIPd3/view?usp=sharing', thumbnail: './assets/editing/maram.png' },
 { title: 'إعلان لهوى الشام', titleEn: 'Hawa Al-Sham Advertisement', category: 'Reels', description: 'إعلان لمنتج من هوى الشام على شكل reel', descriptionEn: 'Reel advertisement for a Hawa Al-Sham product.', type: 'video', src: 'https://drive.google.com/file/d/1Ely-_DVMqa4RBevJ_CVH-r8DQxay-t8k/preview', thumbnail: './assets/editing/hawa.png' },
-{ title: 'Reel تشويقي لحدث في النادي', titleEn: 'Teaser Reel for a Club Event', category: 'Reels', description: 'مونتاج ريل تشويقي لمشاركة النادي في معرض دمشق الدولي', descriptionEn: 'Teaser reel for the club's participation in the Damascus International Fair.', type: 'video', src: 'https://drive.google.com/file/d/1g-qRWN-MR2ynj_nmlwX1mgkjABxgYBig/preview', thumbnail: './assets/editing/99.png' },
-{ title: 'Reel ترويجي', titleEn: 'Promotional Reel', category: 'Reels', description: 'مونتاج Reel ترويجي لحملة إعلانية لوائل زرزر', descriptionEn: 'Promotional reel for Wael Zarzar's advertising campaign.', type: 'video', src: 'https://drive.google.com/file/d/1G3AIaBFvrEi4mRg5Byy5toDEfHiJ3PTs/preview', thumbnail: './assets/editing/18.png' },
+{ title: 'Reel تشويقي لحدث في النادي', titleEn: 'Teaser Reel for a Club Event', category: 'Reels', description: 'مونتاج ريل تشويقي لمشاركة النادي في معرض دمشق الدولي', descriptionEn: "Teaser reel for the club's participation in the Damascus International Fair.", type: 'video', src: 'https://drive.google.com/file/d/1g-qRWN-MR2ynj_nmlwX1mgkjABxgYBig/preview', thumbnail: './assets/editing/99.png' },
+{ title: 'Reel ترويجي', titleEn: 'Promotional Reel', category: 'Reels', description: 'مونتاج Reel ترويجي لحملة إعلانية لوائل زرزر', descriptionEn: "Promotional reel for Wael Zarzar's advertising campaign.", type: 'video', src: 'https://drive.google.com/file/d/1G3AIaBFvrEi4mRg5Byy5toDEfHiJ3PTs/preview', thumbnail: './assets/editing/18.png' },
 { title: 'Reel ترويجي', titleEn: 'Promotional Reel', category: 'Reels', description: 'مونتاج ريل للمحامي عمر أحمد فيتوري', descriptionEn: 'Promotional reel for lawyer Omar Ahmad Faitouri.', type: 'video', src: 'https://drive.google.com/file/d/18GT9jbSx9H6i1h5duL0OHOGgPEY2UeeL/preview', thumbnail: './assets/editing/14.png' },
 { title: 'Reel ترويجي', titleEn: 'Promotional Reel', category: 'Reels', description: 'مونتاج ريل إبراهيم طانه ', descriptionEn: 'Promotional reel for Ibrahim Taneh.', type: 'video', src: 'https://drive.google.com/file/d/1U5qn-1TdV8mzXEdnZXFkpYZa0n1V1sp3/preview', thumbnail: './assets/editing/13.png' },
 { title: 'Reel ترويجي', titleEn: 'Promotional Reel', category: 'Reels', description: 'مونتاج ريل  helen malla khalil ', descriptionEn: 'Promotional reel for Helen Malla Khalil.', type: 'video', src: 'https://drive.google.com/file/d/1eYsp9TjsHJNfqoAW1woNVWRwUCzH3bDJ/preview', thumbnail: './assets/editing/10.png' },
@@ -90,9 +90,6 @@ const note = document.getElementById('engineeringNote');
 const filterButtons = [...document.querySelectorAll('.filter-button')];
 const languageToggle = document.getElementById('languageToggle');
 let currentLanguage = 'ar';
-let activeFilter = 'all';
-let showAllWork = false;
-const WORK_PREVIEW_COUNT = 6;
 let activeFilter = 'all';
 let showAllWork = false;
 const WORK_PREVIEW_COUNT = 6;
