@@ -151,9 +151,9 @@ function setLanguage(language) {
   });
   languageToggle.textContent = language === 'ar' ? 'EN' : 'AR';
   languageToggle.setAttribute('aria-label', language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
-  const reviewCount = manualReviews.length;
-  const reviewsCountElement = document.getElementById('reviewsCount');
-  if (reviewsCountElement) reviewsCountElement.textContent = reviewCount + (language === 'en' ? (reviewCount === 1 ? ' review' : ' reviews') : ' تقييم');
+  renderReviews();
+  const menuOpen = mobileMenuToggle?.getAttribute('aria-expanded') === 'true';
+  mobileMenuToggle?.setAttribute('aria-label', language === 'en' ? (menuOpen ? 'Close navigation menu' : 'Open navigation menu') : (menuOpen ? 'إغلاق قائمة التنقل' : 'فتح قائمة التنقل'));
 }
 
 filterButtons.forEach((button) => {
@@ -339,15 +339,19 @@ function renderReview(review) {
   return card;
 }
 
-if (reviewList) {
+function renderReviews() {
+  if (!reviewList) return;
   reviewList.replaceChildren(...manualReviews.map(renderReview));
   const count = manualReviews.length;
   const average = count
     ? manualReviews.reduce((sum, review) => sum + review.rating, 0) / count
     : 0;
-  document.getElementById('reviewsCount').textContent = count + (currentLanguage==='en' ? (count===1?' review':' reviews') : ' تقييم');
-  document.getElementById('reviewsAverage').textContent = count ? average.toFixed(1) : '—';
+  const countElement = document.getElementById('reviewsCount');
+  const averageElement = document.getElementById('reviewsAverage');
+  if (countElement) countElement.textContent = count + (currentLanguage === 'en' ? (count === 1 ? ' review' : ' reviews') : ' تقييم');
+  if (averageElement) averageElement.textContent = count ? average.toFixed(1) : '—';
 }
+renderReviews();
 
 
 /* T2 — Mobile navigation behavior */
