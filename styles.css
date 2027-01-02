@@ -309,3 +309,5 @@ body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
  .site-header .nav-service-wrap{width:100%}.site-header .services-menu{position:static;display:none;margin:0 0 8px;padding:6px 12px;box-shadow:none}
  .site-header .nav-service-wrap.menu-open .services-menu{display:block}
 }
+
+.workflow-commitment{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12px;line-height:1.8;color:var(--muted)}
