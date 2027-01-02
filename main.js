@@ -143,7 +143,6 @@ function setLanguage(language) {
   currentLanguage = language;
   renderWork(activeFilter);
   renderEngineeringProjects();
-  renderWork(activeFilter);
   document.documentElement.lang = language;
   document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   document.body.dir = language === 'ar' ? 'rtl' : 'ltr';
@@ -153,18 +152,19 @@ function setLanguage(language) {
   });
   languageToggle.textContent = language === 'ar' ? 'EN' : 'AR';
   languageToggle.setAttribute('aria-label', language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+  const reviewCount = manualReviews.length;
+  const reviewsCountElement = document.getElementById('reviewsCount');
+  if (reviewsCountElement) reviewsCountElement.textContent = reviewCount + (language === 'en' ? (reviewCount === 1 ? ' review' : ' reviews') : ' تقييم');
 }
 
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
     filterButtons.forEach((item) => item.classList.toggle('active', item === button));
     showAllWork = false;
-    showAllWork = false;
     renderWork(button.dataset.filter);
   });
 });
 languageToggle.addEventListener('click', () => setLanguage(currentLanguage === 'ar' ? 'en' : 'ar'));
-document.getElementById('showAllWork')?.addEventListener('click',()=>{showAllWork=!showAllWork;renderWork(activeFilter);});
 document.getElementById('showAllWork')?.addEventListener('click',()=>{showAllWork=!showAllWork;renderWork(activeFilter);});
 renderWork();
 
@@ -325,7 +325,7 @@ function renderReview(review) {
 
   const stars = document.createElement('div');
   stars.className = 'review-card-stars';
-  stars.setAttribute('aria-label', review.rating + ' من 5');
+  stars.setAttribute('aria-label', currentLanguage === 'en' ? review.rating + ' out of 5' : review.rating + ' من 5');
   stars.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
 
   meta.append(name, stars);
